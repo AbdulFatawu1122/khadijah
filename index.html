@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#04130d" />
-  <title>Tamale, Ghana • New Year 2027 Countdown</title>
+  <title>New Year 2027 • For Khadi Alone</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" media="print" onload="this.media='all'" />
@@ -706,6 +706,71 @@
       margin: 0;
     }
 
+    /* Funny 3-Question 2027 Friendship Check Quiz */
+    .quiz-options {
+      display: none;
+      flex-direction: column;
+      gap: 0.72rem;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 0.35rem;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1.2rem;
+      border-radius: 16px;
+      border: 1.5px solid rgba(52, 211, 153, 0.38);
+      background: rgba(6, 54, 41, 0.78);
+      color: #ecfdf5;
+      font-family: inherit;
+      font-size: clamp(0.95rem, 2.2vw, 1.04rem);
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--smock-warm-gold);
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    .quiz-opt-btn.picked {
+      opacity: 1 !important;
+      border-color: var(--smock-warm-gold);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.45), rgba(234, 179, 8, 0.28));
+      color: #ffffff;
+      transform: scale(1.02);
+    }
+
+    .quiz-reaction {
+      display: none;
+      margin-top: 0.35rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 14px;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      color: #fef08a;
+      font-size: clamp(0.94rem, 2.1vw, 1.05rem);
+      font-weight: 700;
+      line-height: 1.45;
+      max-width: 480px;
+      width: 100%;
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .quiz-reaction.visible {
+      display: block;
+    }
+
     /* Controls */
     .controls {
       display: flex;
@@ -782,6 +847,26 @@
       opacity: 0.9;
     }
 
+    .dev-credit {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 30;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(167, 243, 208, 0.78);
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .dev-credit span {
+      color: var(--smock-warm-gold);
+    }
+
     /* Responsive adjustments & mobile GPU optimization */
     @media (max-width: 768px) {
       .location-pill,
@@ -830,8 +915,13 @@
       body.celebrating .controls {
         left: 50%;
         transform: translateX(-50%);
-        bottom: 1.2rem;
+        bottom: 2.25rem;
         width: max-content;
+      }
+
+      .dev-credit {
+        font-size: 0.72rem;
+        bottom: 13px;
       }
     }
   </style>
@@ -859,12 +949,12 @@
           <span class="dot-mint"></span>
           <span class="dot-gold"></span>
         </span>
-        <span>Tamale, Northern Ghana</span>
+        <span>Developed by Abdul Fatawu for Khadi Alone</span>
       </div>
     </div>
 
     <div id="preview-banner" class="preview-banner" role="status">
-      <span>Preview Mode: Final 5 seconds</span>
+      <span id="preview-banner-text">Preview Mode: Final 5 seconds</span>
     </div>
 
     <!-- Countdown View -->
@@ -898,6 +988,8 @@
         <button id="yes-btn" class="btn btn-yes" type="button">Yes, let's go! 🙌✨</button>
         <button id="no-btn" class="btn btn-no" type="button">No</button>
       </div>
+      <div id="quiz-options" class="quiz-options"></div>
+      <div id="quiz-reaction" class="quiz-reaction" aria-live="polite"></div>
     </section>
 
     <!-- Interactive Controls -->
@@ -919,13 +1011,15 @@
   <div class="final-cta-stack">
     <a id="whatsapp-btn" class="whatsapp-float-btn" href="https://wa.me/233531874965" target="_blank" rel="noopener noreferrer">
       <span>💬</span>
-      <span>Tell Abdul Fatawu your 2027 wish, he is waiting 💚</span>
+      <span>Send my answers to Abdul Fatawu 💚</span>
     </a>
     <button id="replay-btn" class="replay-float-btn" type="button">
       <span>&#8635;</span>
       <span>Replay</span>
     </button>
   </div>
+
+  <footer class="dev-credit">Developed by <span>Abdul Fatawu</span> for <span>Khadi Alone</span></footer>
 
   <script>
     (() => {
@@ -962,6 +1056,7 @@
       // =========================================================
       const els = {
         previewBanner: document.getElementById('preview-banner'),
+        previewBannerText: document.getElementById('preview-banner-text'),
         countdownGrid: document.getElementById('countdown-grid'),
         days: document.getElementById('days'),
         hours: document.getElementById('hours'),
@@ -975,19 +1070,23 @@
         wishTitle: document.getElementById('wish-title'),
         wishMessage: document.getElementById('wish-message'),
         wishActions: document.getElementById('wish-actions'),
+        quizOptions: document.getElementById('quiz-options'),
+        quizReaction: document.getElementById('quiz-reaction'),
         yesBtn: document.getElementById('yes-btn'),
         noBtn: document.getElementById('no-btn')
       };
 
       const REAL_CELEBRATION_SECONDS = 60;
       const PREVIEW_COUNTDOWN_SECONDS = 5;
+      const POST_MIDNIGHT_COUNTDOWN_SECONDS = 10;
+      const TARGET_2027_MS = Date.UTC(2027, 0, 1, 0, 0, 0, 0);
 
       let liveTarget = getNextNewYearTarget();
-      let mode = 'live'; // 'live' | 'preview-countdown' | 'celebrating'
+      let mode = 'live'; // 'live' | 'preview-countdown' | 'post-midnight-countdown' | 'celebrating'
       let isPreviewCelebration = false;
       let previewTargetMs = 0;
       let celebrationEndMs = 0;
-      let celebratedYear = liveTarget.year;
+      let celebratedYear = 2027;
       let lastSecondRendered = -1;
 
       // Wish & Fireworks intensity state
@@ -998,7 +1097,7 @@
       let noDodgingActive = false;
 
       function updateHeading(year) {
-        document.title = `Tamale, Northern Ghana • ${year}`;
+        document.title = `New Year ${year} • For Khadi Alone`;
       }
 
       updateHeading(liveTarget.year);
@@ -1500,6 +1599,9 @@
         if (phrase === 'HAPPY NEW YEAR KHADI!') {
           mainLines = ['HAPPY NEW YEAR', 'KHADI!'];
           subtitle = 'Wishing you endless joy, peace & good vibes in 2027';
+        } else if (phrase === 'WELCOME TO 2027') {
+          mainLines = ['WELCOME', 'TO 2027!'];
+          subtitle = 'Happy New Year, Khadi!';
         } else if (phrase === 'CHEERS TO FRIENDSHIP!') {
           mainLines = ['CHEERS TO', 'FRIENDSHIP!'];
           subtitle = "Khadi, here's to a fun 2027 as friends!";
@@ -1705,7 +1807,7 @@
 
           const pts = getTextPoints(textPayload);
           const isThankYou = textPayload === 'THANK YOU';
-          const isPartyText = textPayload === 'CHEERS TO FRIENDSHIP!' || isThankYou;
+          const isPartyText = textPayload === 'WELCOME TO 2027' || textPayload === 'CHEERS TO FRIENDSHIP!' || isThankYou;
           const isAww = textPayload === 'AWW...';
           const colors = isAww
             ? ['#94A3B8', '#CBD5E1', '#FDE047', '#E2E8F0']
@@ -2557,10 +2659,91 @@
       const initialWishTitle = els.wishTitle.textContent;
       const initialWishMessage = els.wishMessage.textContent.trim();
 
+      // Funny 3-Question "2027 Friendship Check" Quiz
+      const FRIENDSHIP_QUIZ = [
+        {
+          kicker: '2027 Fun Check • 1 / 3 💸',
+          title: 'The Billionaire Clause 😂',
+          message: 'If you become a billionaire in 2027, will you still remember Abdul Fatawu?',
+          options: [
+            {
+              label: 'Of course! VIP seat in my private jet ✈️😂',
+              reaction: 'Locked in! Screenshotting this for legal purposes 📸😂'
+            },
+            {
+              label: "I'll buy you a whole smock factory 🧥✨",
+              reaction: 'Deal! Official 2027 billionaire sponsor confirmed 🤝💸'
+            },
+            {
+              label: 'Who is Abdul Fatawu? 👀',
+              reaction: 'Nice try 😂 Your memory just got upgraded to VIP mode! Proceed! 🙌'
+            }
+          ]
+        },
+        {
+          kicker: '2027 Fun Check • 2 / 3 ⚡',
+          title: 'Official 2027 Energy ✨',
+          message: 'Pick your official 2027 personality:',
+          options: [
+            {
+              label: 'Soft life & zero stress only 😌✨',
+              reaction: 'Elite choice. Protecting your peace all 2027! 👑✨'
+            },
+            {
+              label: 'Sleeping 12 hours a day & still tired 😴😂',
+              reaction: 'Honestly, respect. Rest is a full-time job 😂💤'
+            },
+            {
+              label: 'Laughing at my own jokes first 🤣🎉',
+              reaction: "Certified main-character energy! 2027 isn't ready 🤣🔥"
+            }
+          ]
+        },
+        {
+          kicker: '2027 Fun Check • 3 / 3 🤝',
+          title: 'Final Friendship Check 🏆',
+          message: 'Honest truth: who is funnier in this friendship?',
+          options: [
+            {
+              label: 'Definitely me (Khadi) 😌👑',
+              reaction: "Fair enough, I'll allow it... because it's New Year! 😂🎉 Launching your 2027 fireworks!"
+            },
+            {
+              label: 'Okay fine, Abdul Fatawu is funny too 😂',
+              reaction: 'Finally, some justice! 🏆😂 Launching your 2027 fireworks!'
+            },
+            {
+              label: 'Both of us are comedy legends 🤣✨',
+              reaction: '10/10 diplomatic answer! 🤝🔥 Launching your 2027 fireworks!'
+            }
+          ]
+        }
+      ];
+
+      const WHATSAPP_BASE_URL = 'https://wa.me/233531874965';
+      const quizAnswers = [];
+
+      function buildWhatsAppAnswersUrl() {
+        const lines = [
+          'Hey Abdul Fatawu! Happy 2027! 🎉✨',
+          '',
+          'Here are my answers from the 2027 Fun Check:'
+        ];
+        quizAnswers.forEach((item, idx) => {
+          lines.push(`${idx + 1}. ${item.q}`);
+          lines.push(`   -> ${item.a}`);
+        });
+        lines.push('');
+        lines.push('My 2027 wish is: ');
+        return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
       function resetWishUI() {
         wishOpen = false;
         noDodgingActive = false;
         fireworksIntensity = 'normal';
+        quizAnswers.length = 0;
+        els.whatsappBtn.href = WHATSAPP_BASE_URL;
         document.body.classList.remove('wish-fading', 'wish-open', 'party-mode', 'heartbreak-mode');
         els.openWishBtn.classList.remove('visible');
         els.whatsappBtn.classList.remove('visible');
@@ -2571,6 +2754,10 @@
         els.wishTitle.textContent = initialWishTitle;
         els.wishMessage.textContent = initialWishMessage;
         els.wishActions.style.display = 'flex';
+        els.quizOptions.style.display = 'none';
+        els.quizOptions.innerHTML = '';
+        els.quizReaction.classList.remove('visible');
+        els.quizReaction.textContent = '';
         els.yesBtn.style.display = 'inline-flex';
         els.noBtn.style.display = 'inline-flex';
         els.noBtn.classList.remove('dodging');
@@ -2606,19 +2793,88 @@
         }, 460);
       }
 
+      function renderQuizQuestion(index, sid) {
+        if (sid !== wishSessionId || mode !== 'celebrating') return;
+        const q = FRIENDSHIP_QUIZ[index];
+        els.wishKicker.textContent = q.kicker;
+        els.wishTitle.textContent = q.title;
+        els.wishMessage.textContent = q.message;
+        els.quizReaction.classList.remove('visible');
+        els.quizReaction.textContent = '';
+        els.quizOptions.innerHTML = '';
+        els.quizOptions.style.display = 'flex';
+
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            if (sid !== wishSessionId || mode !== 'celebrating') return;
+            sound.ensureContext();
+            sound.playTick(1);
+
+            quizAnswers[index] = { q: q.message, a: opt.label };
+
+            // Lock options & highlight chosen answer
+            const allBtns = els.quizOptions.querySelectorAll('.quiz-opt-btn');
+            allBtns.forEach((b) => { b.disabled = true; });
+            btn.classList.add('picked');
+
+            els.quizReaction.textContent = opt.reaction;
+            els.quizReaction.classList.add('visible');
+
+            const isLast = index >= FRIENDSHIP_QUIZ.length - 1;
+            setTimeout(() => {
+              if (sid !== wishSessionId || mode !== 'celebrating') return;
+              if (isLast) {
+                launchGrandFinale();
+              } else {
+                renderQuizQuestion(index + 1, sid);
+              }
+            }, isLast ? 1900 : 1650);
+          });
+          els.quizOptions.appendChild(btn);
+        });
+      }
+
       function handleYesClick() {
         sound.ensureContext();
         const sid = ++wishSessionId;
         noDodgingActive = false;
-        fireworksIntensity = 'yes-super';
+        fireworksIntensity = 'wish-paused';
 
-        // Close the wish card so the entire sky displays the animated fireworks!
-        document.body.classList.remove('heartbreak-mode', 'wish-fading', 'wish-open');
-        document.body.classList.add('party-mode');
+        // Keep card crisp and animations cleared during the 3-question fun quiz
+        document.body.classList.remove('heartbreak-mode', 'wish-fading', 'party-mode');
+        document.body.classList.add('wish-open');
+        rockets.length = 0;
+        sparks.length = 0;
+        textSparks.length = 0;
+        flashes.length = 0;
+        confetti.length = 0;
+        mouseSeekers.length = 0;
 
         els.noBtn.style.display = 'none';
         els.noBtn.classList.remove('dodging');
         els.wishActions.style.display = 'none';
+
+        sound.playTick(1);
+        quizAnswers.length = 0;
+        renderQuizQuestion(0, sid);
+      }
+
+      function launchGrandFinale() {
+        sound.ensureContext();
+        const sid = ++wishSessionId;
+        noDodgingActive = false;
+        fireworksIntensity = 'yes-super';
+        els.whatsappBtn.href = buildWhatsAppAnswersUrl();
+
+        // Close the card so the entire sky displays the animated fun fireworks!
+        document.body.classList.remove('heartbreak-mode', 'wish-fading', 'wish-open');
+        document.body.classList.add('party-mode');
+        els.quizOptions.style.display = 'none';
+        els.quizReaction.classList.remove('visible');
 
         // Massive confetti & immediate fun party salvo (smileys, stars, spirals, rings)
         spawnConfettiBurst(180);
@@ -2630,35 +2886,35 @@
           }, i * 140);
         });
 
-        // Launch "THANK YOU" sky firework
+        // 1. Launch "WELCOME TO 2027" sky firework first!
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
-          launchRocket(width * 0.5, height * 0.36, 'text', 'THANK YOU');
+          launchRocket(width * 0.5, height * 0.36, 'text', 'WELCOME TO 2027');
         }, 650);
 
-        // Followed cleanly by "CHEERS TO FRIENDSHIP!" + smaller subtitle once "THANK YOU" clears
+        // 2. Followed cleanly by "CHEERS TO FRIENDSHIP!" once "WELCOME TO 2027" clears
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
           launchRocket(width * 0.5, height * 0.38, 'text', 'CHEERS TO FRIENDSHIP!');
-        }, 3900);
+        }, 4200);
 
-        // Reveal the noticeable WhatsApp chat button right after "CHEERS TO FRIENDSHIP!" displays!
+        // 3. Reveal the WhatsApp button ("Send my answers to Abdul Fatawu") right after!
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
           els.whatsappBtn.classList.add('visible');
-        }, 6800);
+        }, 7200);
 
-        // Reveal the Replay button right after the WhatsApp button appears
+        // 4. Reveal the Replay button right after the WhatsApp button appears
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
           els.replayBtn.classList.add('visible');
-        }, 8000);
+        }, 8400);
 
-        // Periodic friendship text encores during the 1-minute super fireworks show
+        // Periodic celebration text encores during the 1-minute super fireworks show
         const encoreSchedule = [
-          { ms: 15000, text: 'THANK YOU' },
-          { ms: 18500, text: 'CHEERS TO FRIENDSHIP!' },
-          { ms: 33000, text: 'CHEERS TO FRIENDSHIP!' },
+          { ms: 15500, text: 'WELCOME TO 2027' },
+          { ms: 19500, text: 'CHEERS TO FRIENDSHIP!' },
+          { ms: 33000, text: 'WELCOME TO 2027' },
           { ms: 46000, text: 'THANK YOU' },
           { ms: 49500, text: 'CHEERS TO FRIENDSHIP!' }
         ];
@@ -2783,6 +3039,19 @@
         lastSecondRendered = -1;
       }
 
+      function startPostMidnightWelcome() {
+        wishSessionId++;
+        resetWishUI();
+        document.body.classList.remove('celebrating');
+        mode = 'post-midnight-countdown';
+        previewTargetMs = Date.now() + POST_MIDNIGHT_COUNTDOWN_SECONDS * 1000;
+        updateHeading(2027);
+        els.previewBannerText.textContent = 'Welcome to 2027 Khadi! ✨🎉';
+        els.previewBanner.classList.add('visible');
+        els.returnBtn.style.display = 'none';
+        lastSecondRendered = -1;
+      }
+
       function startPreviewMidnight() {
         sound.ensureContext();
         wishSessionId++;
@@ -2796,6 +3065,7 @@
         mouseSeekers.length = 0;
         mode = 'preview-countdown';
         previewTargetMs = Date.now() + PREVIEW_COUNTDOWN_SECONDS * 1000;
+        els.previewBannerText.textContent = 'Preview Mode: Final 5 seconds';
         els.previewBanner.classList.add('visible');
         els.returnBtn.style.display = 'inline-flex';
         lastSecondRendered = -1;
@@ -2858,10 +3128,10 @@
           } else {
             renderDigits(diffMs);
           }
-        } else if (mode === 'preview-countdown') {
+        } else if (mode === 'preview-countdown' || mode === 'post-midnight-countdown') {
           const diffMs = previewTargetMs - nowMs;
           if (diffMs <= 0) {
-            startCelebration(liveTarget.year, true);
+            startCelebration(2027, true);
           } else {
             renderDigits(diffMs);
           }
@@ -2873,6 +3143,11 @@
             }
           }
         }
+      }
+
+      // If 2027 midnight has already passed when the page loads, run a 10-second welcome countdown
+      if (Date.now() >= TARGET_2027_MS) {
+        startPostMidnightWelcome();
       }
 
       tick();
