@@ -867,6 +867,41 @@
       color: var(--smock-warm-gold);
     }
 
+    /* Crisp, readable glowing subtitle synced beneath text fireworks */
+    .sky-subtitle {
+      position: fixed;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, 8px);
+      z-index: 25;
+      max-width: min(90vw, 560px);
+      padding: 0.48rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(4, 19, 13, 0.72);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      color: #fef08a;
+      font-size: clamp(0.92rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.38;
+      text-align: center;
+      letter-spacing: 0.015em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 18px rgba(253, 224, 71, 0.38);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sky-subtitle.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    body.wish-fading .sky-subtitle,
+    body.wish-open .sky-subtitle {
+      opacity: 0 !important;
+    }
+
     /* Responsive adjustments & mobile GPU optimization */
     @media (max-width: 768px) {
       .location-pill,
@@ -935,6 +970,7 @@
   <div class="ambient-glow glow-right" aria-hidden="true"></div>
 
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div id="sky-subtitle" class="sky-subtitle" aria-live="polite"></div>
 
   <main class="container">
     <div class="emblem-wrap">
@@ -1066,6 +1102,7 @@
         openWishBtn: document.getElementById('open-wish-btn'),
         whatsappBtn: document.getElementById('whatsapp-btn'),
         replayBtn: document.getElementById('replay-btn'),
+        skySubtitle: document.getElementById('sky-subtitle'),
         wishKicker: document.getElementById('wish-kicker'),
         wishTitle: document.getElementById('wish-title'),
         wishMessage: document.getElementById('wish-message'),
@@ -1548,10 +1585,38 @@
         return fireworksIntensity === 'yes-super' ? FUN_COLORS : SMOCK_COLORS;
       }
 
-      // Text & Subtitle shape sampling cache (with delicate smaller subtitles!)
+      // Text firework shape sampling cache (main bold headline as sparks; subtitle as crisp glowing HTML overlay)
       const textPointCache = new Map();
+      const TEXT_SUBTITLES = {
+        'HAPPY NEW YEAR KHADI!': 'Wishing you endless joy, peace & good vibes in 2027 ✨',
+        'WELCOME TO 2027': 'Happy New Year, Khadi! 🎉✨',
+        'CHEERS TO FRIENDSHIP!': 'U are amazing! ✨🎉'
+      };
 
-      function sampleCanvasBlock(lines, fontSize, fontWeight, canvasW, canvasH, step, yOffset, isSub) {
+      let skySubtitleTimer = null;
+      function hideSkySubtitle() {
+        clearTimeout(skySubtitleTimer);
+        if (els.skySubtitle) els.skySubtitle.classList.remove('visible');
+      }
+
+      function showSkySubtitle(phrase, burstY, holdMs = 2600) {
+        clearTimeout(skySubtitleTimer);
+        const sub = TEXT_SUBTITLES[phrase];
+        if (!sub || !els.skySubtitle) {
+          hideSkySubtitle();
+          return;
+        }
+        const offsetPx = width < 640 ? 64 : 102;
+        const clampedTop = Math.min(height - 170, Math.max(130, burstY + offsetPx));
+        els.skySubtitle.style.top = `${Math.round(clampedTop)}px`;
+        els.skySubtitle.textContent = sub;
+        els.skySubtitle.classList.add('visible');
+        skySubtitleTimer = setTimeout(() => {
+          els.skySubtitle.classList.remove('visible');
+        }, holdMs);
+      }
+
+      function sampleCanvasBlock(lines, fontSize, fontWeight, canvasW, canvasH, step, yOffset) {
         const off = document.createElement('canvas');
         off.width = canvasW;
         off.height = canvasH;
@@ -1579,8 +1644,7 @@
             if (alpha > 125) {
               pts.push({
                 dx: x - canvasW / 2,
-                dy: y - canvasH / 2 + yOffset,
-                isSub
+                dy: y - canvasH / 2 + yOffset
               });
             }
           }
@@ -1590,21 +1654,18 @@
 
       function getTextPoints(phrase) {
         const isMobile = width < 640;
-        const cacheKey = `${phrase}_${isMobile ? 'sm' : 'lg'}`;
+        const bucketW = Math.min(780, Math.max(300, Math.floor((width - 24) / 40) * 40));
+        const cacheKey = `${phrase}_${bucketW}`;
         if (textPointCache.has(cacheKey)) return textPointCache.get(cacheKey);
 
         let mainLines = [phrase];
-        let subtitle = null;
 
         if (phrase === 'HAPPY NEW YEAR KHADI!') {
           mainLines = ['HAPPY NEW YEAR', 'KHADI!'];
-          subtitle = 'Wishing you endless joy, peace & good vibes in 2027';
         } else if (phrase === 'WELCOME TO 2027') {
           mainLines = ['WELCOME', 'TO 2027!'];
-          subtitle = 'Happy New Year, Khadi!';
         } else if (phrase === 'CHEERS TO FRIENDSHIP!') {
-          mainLines = ['CHEERS TO', 'FRIENDSHIP!'];
-          subtitle = "Khadi, here's to a fun 2027 as friends!";
+          mainLines = ['CHEERS TO YOU', 'KHADI!'];
         } else if (phrase === 'THANK YOU') {
           mainLines = ['THANK YOU'];
         } else if (phrase === 'AWW...') {
@@ -1612,26 +1673,15 @@
         }
 
         const maxLineLen = Math.max(...mainLines.map(l => l.length));
-        let mainFont = isMobile ? 42 : 76;
-        if (maxLineLen >= 12) mainFont = isMobile ? 32 : 60;
-        else if (maxLineLen >= 9) mainFont = isMobile ? 38 : 68;
+        let mainFont = isMobile ? 40 : 72;
+        if (maxLineLen >= 12) mainFont = isMobile ? 30 : 58;
+        else if (maxLineLen >= 9) mainFont = isMobile ? 36 : 66;
+        // Ensure long lines never clip on very narrow phones
+        mainFont = Math.min(mainFont, Math.floor((bucketW * 1.48) / Math.max(6, maxLineLen)));
 
-        const canvasW = isMobile ? 360 : 780;
-        const mainH = mainLines.length > 1 ? (isMobile ? 118 : 185) : (isMobile ? 86 : 130);
-        const mainStep = PERF.lowPower ? 4 : (isMobile ? 3 : 4);
-        const mainOffset = subtitle ? (isMobile ? -22 : -34) : 0;
-
-        let pts = sampleCanvasBlock(mainLines, mainFont, 800, canvasW, mainH, mainStep, mainOffset, false);
-
-        if (subtitle) {
-          // Delicate, noticeably smaller subtitle right underneath the main burst
-          const subFont = isMobile ? 14 : 23;
-          const subH = isMobile ? 40 : 54;
-          const subStep = PERF.lowPower ? 3 : 2;
-          const subOffset = (mainH / 2) + mainOffset + (isMobile ? 16 : 26);
-          const subPts = sampleCanvasBlock([subtitle], subFont, 600, canvasW, subH, subStep, subOffset, true);
-          pts = pts.concat(subPts);
-        }
+        const mainH = mainLines.length > 1 ? Math.ceil(mainFont * 2.75) : Math.ceil(mainFont * 1.65);
+        const mainStep = isMobile ? 3 : 4;
+        const pts = sampleCanvasBlock(mainLines, mainFont, 800, bucketW, mainH, mainStep, 0);
 
         textPointCache.set(cacheKey, pts);
         return pts;
@@ -1815,11 +1865,11 @@
               ? ['#FDE047', '#38BDF8', '#34D399', '#FB923C', '#FFFFFF']
               : ['#10B981', '#34D399', '#FDE047', '#A7F3D0', '#FFFFFF'];
 
+          showSkySubtitle(textPayload, y, isThankYou ? 1400 : 2700);
+
           for (let i = 0; i < pts.length; i++) {
             const pt = pts[i];
-            const col = pt.isSub
-              ? (isPartyText ? '#FEF08A' : '#A7F3D0')
-              : colors[Math.floor(Math.random() * colors.length)];
+            const col = colors[Math.floor(Math.random() * colors.length)];
             textSparks.push({
               x,
               y,
@@ -1836,9 +1886,7 @@
               decay: isThankYou
                 ? (0.042 + Math.random() * 0.015)
                 : (isAww ? 0.011 : 0.014 + Math.random() * 0.008),
-              size: pt.isSub
-                ? (width < 640 ? 1.15 : 1.35)
-                : (width < 640 ? 1.85 : 2.3),
+              size: width < 640 ? 1.85 : 2.3,
               color: col
             });
           }
@@ -2701,7 +2749,7 @@
         },
         {
           kicker: '2027 Fun Check • 3 / 3 🤝',
-          title: 'Final Friendship Check 🏆',
+          title: 'Final Question, Khadi 🏆',
           message: 'Honest truth: who is funnier in this friendship?',
           options: [
             {
@@ -2743,6 +2791,7 @@
         noDodgingActive = false;
         fireworksIntensity = 'normal';
         quizAnswers.length = 0;
+        hideSkySubtitle();
         els.whatsappBtn.href = WHATSAPP_BASE_URL;
         document.body.classList.remove('wish-fading', 'wish-open', 'party-mode', 'heartbreak-mode');
         els.openWishBtn.classList.remove('visible');
@@ -2777,6 +2826,7 @@
         document.body.classList.remove('party-mode', 'heartbreak-mode');
 
         // Fade out and clear all fireworks/animations first so the card is crisp and easy to read
+        hideSkySubtitle();
         document.body.classList.add('wish-fading');
         rockets.length = 0;
         mouseSeekers.length = 0;
