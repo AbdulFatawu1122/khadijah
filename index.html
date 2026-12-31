@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamale, Ghana • New Year 2027 Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Northern Ghana Green Smock (Fugu / Batakari) Palette */
+      --smock-deep: #04130d;
+      --smock-forest: #064e3b;
+      --smock-emerald: #10b981;
+      --smock-jade: #34d399;
+      --smock-mint: #a7f3d0;
+      --smock-cream: #ecfdf5;
+      --smock-gold: #eab308;
+      --smock-warm-gold: #fde047;
+      --love-rose: #fb7185;
+      --love-crimson: #e11d48;
+      --card-bg: rgba(6, 32, 23, 0.74);
+      --card-border: rgba(52, 211, 153, 0.28);
+      --text-main: #ecfdf5;
+      --text-muted: #94c7b4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background:
+        /* Subtle handwoven Northern smock vertical thread texture */
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.032) 0px,
+          rgba(16, 185, 129, 0.032) 2px,
+          transparent 2px,
+          transparent 14px,
+          rgba(236, 253, 245, 0.022) 14px,
+          rgba(236, 253, 245, 0.022) 16px,
+          transparent 16px,
+          transparent 34px
+        ),
+        radial-gradient(circle at 50% 18%, #0d3b2b 0%, #062117 48%, var(--smock-deep) 100%);
+      color: var(--text-main);
+      font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Authentic Northern Ghana Green Smock (Fugu) woven strip borders */
+    .smock-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 9px;
+      z-index: 35;
+      background: repeating-linear-gradient(
+        90deg,
+        #064e3b 0px,
+        #064e3b 22px,
+        #ecfdf5 22px,
+        #ecfdf5 25px,
+        #047857 25px,
+        #047857 42px,
+        #10b981 42px,
+        #10b981 48px,
+        #022c22 48px,
+        #022c22 58px,
+        #eab308 58px,
+        #eab308 61px,
+        #065f46 61px,
+        #065f46 84px,
+        #d1fae5 84px,
+        #d1fae5 87px
+      );
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.42);
+    }
+
+    .smock-bar.top { top: 0; }
+    .smock-bar.bottom { bottom: 0; }
+
+    /* Fireworks & Starfield Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    body.celebrating {
+      cursor: crosshair;
+    }
+
+    body.celebrating button {
+      cursor: pointer;
+    }
+
+    /* Ambient Northern Night-Sky Emerald Glows */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(115px);
+      opacity: 0.24;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease, background 0.8s ease;
+    }
+
+    .glow-left {
+      width: 420px;
+      height: 420px;
+      background: #059669;
+      top: -110px;
+      left: -90px;
+    }
+
+    .glow-center {
+      width: 480px;
+      height: 480px;
+      background: #10b981;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.14;
+    }
+
+    .glow-right {
+      width: 420px;
+      height: 420px;
+      background: #eab308;
+      bottom: -130px;
+      right: -90px;
+      opacity: 0.15;
+    }
+
+    body.celebrating .glow-center {
+      opacity: 0.25;
+    }
+
+    body.love-mode .glow-center {
+      background: #fb7185;
+      opacity: 0.26;
+    }
+
+    body.heartbreak-mode .glow-left,
+    body.heartbreak-mode .glow-center,
+    body.heartbreak-mode .glow-right {
+      background: #334155;
+      opacity: 0.16;
+    }
+
+    /* Main Layout */
+    .container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 1.25rem 3.5rem;
+      text-align: center;
+      gap: 1.65rem;
+    }
+
+    /* Northern Ghana Smock Medallion Emblem */
+    .emblem-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .smock-badge {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #065f46 0px,
+          #065f46 8px,
+          #10b981 8px,
+          #10b981 12px,
+          #022c22 12px,
+          #022c22 16px
+        );
+      border: 2.5px solid var(--smock-jade);
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 0 0 4px rgba(16, 185, 129, 0.2),
+        0 0 34px rgba(16, 185, 129, 0.45);
+      animation: floatEmblem 4s ease-in-out infinite;
+    }
+
+    body.celebrating .smock-badge {
+      box-shadow:
+        0 0 0 5px rgba(52, 211, 153, 0.4),
+        0 0 54px rgba(16, 185, 129, 0.78);
+      animation: floatEmblem 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatEmblem {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .smock-badge svg {
+      width: 40px;
+      height: 40px;
+      fill: var(--smock-warm-gold);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.44rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      backdrop-filter: blur(10px);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--smock-mint);
+    }
+
+    .weave-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .weave-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-forest { background: #059669; }
+    .dot-mint { background: #a7f3d0; }
+    .dot-gold { background: #fde047; }
+
+    /* Title Section */
+    .headline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .headline h1 {
+      font-size: clamp(2rem, 5.2vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ecfdf5 10%, var(--smock-jade) 55%, var(--smock-warm-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .headline p {
+      font-size: clamp(0.98rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 165px));
+      gap: 1.1rem;
+      width: 100%;
+      max-width: 720px;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .time-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 1.5rem 0.9rem 1.25rem;
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(167, 243, 208, 0.12);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .time-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #065f46 0px,
+        #065f46 12px,
+        #10b981 12px,
+        #10b981 20px,
+        #d1fae5 20px,
+        #d1fae5 23px,
+        #eab308 23px,
+        #eab308 27px
+      );
+    }
+
+    .time-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+
+    .time-value {
+      font-family: 'Space Grotesk', monospace;
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .time-value.pulse {
+      transform: scale(1.07);
+      color: var(--smock-warm-gold);
+    }
+
+    .time-label {
+      margin-top: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .countdown-grid.final-seconds .time-card:nth-child(4) {
+      border-color: var(--smock-warm-gold);
+      box-shadow: 0 0 32px rgba(234, 179, 8, 0.38);
+    }
+
+    /* Celebration Banner */
+    .celebration-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      max-width: 720px;
+      width: 100%;
+      padding: 2.2rem 1.75rem;
+      border-radius: 26px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.05) 0px,
+          rgba(16, 185, 129, 0.05) 3px,
+          transparent 3px,
+          transparent 24px
+        ),
+        linear-gradient(145deg, rgba(6, 78, 59, 0.62), rgba(4, 24, 17, 0.88) 52%, rgba(16, 185, 129, 0.25));
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.55),
+        0 0 48px rgba(16, 185, 129, 0.24);
+      animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    body.celebrating .countdown-grid,
+    body.celebrating .emblem-wrap {
+      display: none;
+    }
+
+    body.celebrating .controls {
+      position: fixed;
+      bottom: 1.6rem;
+      left: 1.5rem;
+      z-index: 30;
+    }
+
+    .celebration-kicker {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--smock-mint);
+    }
+
+    .celebration-title {
+      font-size: clamp(2.2rem, 6.4vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.06;
+      background: linear-gradient(90deg, #a7f3d0, var(--smock-warm-gold) 48%, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .celebration-sub {
+      font-size: clamp(1.02rem, 2.3vw, 1.24rem);
+      color: #d1fae5;
+      max-width: 540px;
+      line-height: 1.5;
+    }
+
+    .rollover-note {
+      margin-top: 0.25rem;
+      font-size: 0.88rem;
+      color: var(--smock-warm-gold);
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Floating "Open Abdul's Wish for 2027" Button — Centered & Always Above Fireworks */
+    .wish-float-btn {
+      position: fixed;
+      bottom: 6.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      border: 2px solid var(--smock-warm-gold);
+      background: linear-gradient(135deg, #043927, #065f46 52%, #059669);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow:
+        0 14px 38px rgba(0, 0, 0, 0.72),
+        0 0 0 4px rgba(4, 19, 13, 0.72),
+        0 0 36px rgba(253, 224, 71, 0.45);
+      animation: floatWishCenter 2.4s ease-in-out infinite;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .wish-float-btn.visible {
+      display: inline-flex;
+    }
+
+    .wish-float-btn:hover {
+      border-color: #ffffff;
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.78),
+        0 0 0 5px rgba(4, 19, 13, 0.75),
+        0 0 48px rgba(253, 224, 71, 0.75);
+    }
+
+    @keyframes floatWishCenter {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -9px); }
+    }
+
+    /* Floating WhatsApp CTA Button (appears after "I LOVE YOU KHADI") */
+    .whatsapp-float-btn {
+      position: fixed;
+      bottom: 6.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      border: 2px solid #fde047;
+      background: linear-gradient(135deg, #15803d, #16a34a 52%, #22c55e);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: clamp(0.96rem, 2.3vw, 1.15rem);
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      max-width: calc(100vw - 2rem);
+      cursor: pointer;
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.72),
+        0 0 0 4px rgba(4, 19, 13, 0.75),
+        0 0 42px rgba(34, 197, 94, 0.65);
+      animation: floatWishCenter 2.2s ease-in-out infinite;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .whatsapp-float-btn.visible {
+      display: inline-flex;
+    }
+
+    .whatsapp-float-btn:hover {
+      border-color: #ffffff;
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.78),
+        0 0 0 5px rgba(4, 19, 13, 0.78),
+        0 0 56px rgba(253, 224, 71, 0.75);
+    }
+
+    /* Abdul's Wish Card */
+    .wish-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 660px;
+      width: 100%;
+      padding: 2.35rem 1.9rem;
+      border-radius: 28px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.045) 0px,
+          rgba(16, 185, 129, 0.045) 3px,
+          transparent 3px,
+          transparent 26px
+        ),
+        linear-gradient(145deg, rgba(6, 78, 59, 0.72), rgba(5, 22, 16, 0.92) 55%, rgba(225, 29, 72, 0.22));
+      border: 1.5px solid rgba(253, 224, 71, 0.52);
+      backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(16, 185, 129, 0.28);
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.wish-open .wish-panel {
+      display: flex;
+    }
+
+    body.love-mode .wish-panel {
+      border-color: rgba(251, 113, 133, 0.75);
+      background:
+        linear-gradient(145deg, rgba(6, 78, 59, 0.65), rgba(20, 12, 22, 0.9) 50%, rgba(225, 29, 72, 0.35));
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.65),
+        0 0 60px rgba(251, 113, 133, 0.35);
+    }
+
+    body.heartbreak-mode .wish-panel {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(30, 15, 25, 0.92));
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+    }
+
+    .wish-kicker {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--smock-warm-gold);
+    }
+
+    .wish-title {
+      font-size: clamp(1.75rem, 4.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: #ffffff;
+    }
+
+    .wish-message {
+      font-size: clamp(1.05rem, 2.4vw, 1.32rem);
+      color: #d1fae5;
+      line-height: 1.55;
+      max-width: 520px;
+    }
+
+    .wish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+      margin-top: 0.4rem;
+      min-height: 52px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #10b981, #059669 55%, #047857);
+      color: #ffffff;
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      padding: 0.85rem 2.2rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 34px rgba(16, 185, 129, 0.65);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #ef4444, #dc2626 55%, #b91c1c);
+      color: #ffffff;
+      border: 1.5px solid rgba(254, 202, 202, 0.65);
+      padding: 0.85rem 2rem;
+      font-size: 1.04rem;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+      transition: left 0.14s cubic-bezier(0.22, 1, 0.36, 1), top 0.14s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+    }
+
+    .btn-no.dodging {
+      position: fixed;
+      z-index: 45;
+      margin: 0;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.72rem 1.3rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--smock-emerald), #059669);
+      color: #ecfdf5;
+      border: 1px solid rgba(167, 243, 208, 0.4);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.34);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.52);
+    }
+
+    .btn-secondary {
+      background: rgba(6, 78, 59, 0.35);
+      color: var(--text-main);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(167, 243, 208, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .preview-banner {
+      display: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--smock-warm-gold);
+      background: rgba(6, 78, 59, 0.55);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+    }
+
+    .preview-banner.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hint-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 0.85rem;
+      }
+
+      .time-card {
+        padding: 1.25rem 0.75rem 1.05rem;
+      }
+
+      .wish-float-btn,
+      .whatsapp-float-btn {
+        bottom: 5.4rem;
+        font-size: 0.9rem;
+        padding: 0.88rem 1.25rem;
+      }
+
+      body.celebrating .controls {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1.2rem;
+        width: max-content;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="smock-bar top" aria-hidden="true"></div>
+  <div class="smock-bar bottom" aria-hidden="true"></div>
+
+  <div class="ambient-glow glow-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-center" aria-hidden="true"></div>
+  <div class="ambient-glow glow-right" aria-hidden="true"></div>
+
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <div class="emblem-wrap">
+      <div class="smock-badge" aria-label="Northern Ghana Green Smock Emblem">
+        <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+          <path d="M12 2.2l2.92 6.06 6.68.92-4.86 4.68 1.18 6.64L12 17.3l-5.92 3.2 1.18-6.64L2.4 9.18l6.68-.92L12 2.2z" />
+        </svg>
+      </div>
+      <div class="location-pill">
+        <span class="weave-dots" aria-hidden="true">
+          <span class="dot-forest"></span>
+          <span class="dot-mint"></span>
+          <span class="dot-gold"></span>
+        </span>
+        <span>Tamale, Northern Ghana</span>
+      </div>
+    </div>
+
+    <div id="preview-banner" class="preview-banner" role="status">
+      <span>Preview Mode: Final 5 seconds</span>
+    </div>
+
+    <!-- Countdown View -->
+    <section id="countdown-grid" class="countdown-grid" aria-label="New Year Countdown">
+      <div class="time-card">
+        <div id="days" class="time-value">00</div>
+        <div class="time-label">Days</div>
+      </div>
+      <div class="time-card">
+        <div id="hours" class="time-value">00</div>
+        <div class="time-label">Hours</div>
+      </div>
+      <div class="time-card">
+        <div id="minutes" class="time-value">00</div>
+        <div class="time-label">Minutes</div>
+      </div>
+      <div class="time-card">
+        <div id="seconds" class="time-value">00</div>
+        <div class="time-label">Seconds</div>
+      </div>
+    </section>
+
+    <!-- Abdul's 2027 Wish View -->
+    <section id="wish-panel" class="wish-panel" aria-live="polite">
+      <div id="wish-kicker" class="wish-kicker">Abdul's 2027 Wish ✨💚</div>
+      <h2 id="wish-title" class="wish-title">Abdul is wishing for you to be his girlfriend 💖</h2>
+      <p id="wish-message" class="wish-message">
+        Khadi, stepping into 2027 with you would mean the world to me. Will you be my girlfriend? 🌹✨
+      </p>
+      <div id="wish-actions" class="wish-actions">
+        <button id="yes-btn" class="btn btn-yes" type="button">Yes 💖</button>
+        <button id="no-btn" class="btn btn-no" type="button">No</button>
+      </div>
+    </section>
+
+    <!-- Interactive Controls -->
+    <div class="controls">
+      <button id="test-midnight-btn" class="btn btn-primary" type="button">
+        <span>&#10024;</span>
+        <span id="test-btn-label">Test Midnight</span>
+      </button>
+      <button id="return-countdown-btn" class="btn btn-secondary" type="button" style="display: none;">
+        <span>&#8634;</span>
+        <span>Back to Live Countdown</span>
+      </button>
+      <button id="sound-toggle-btn" class="btn btn-secondary" type="button" aria-pressed="true">
+        <span id="sound-icon">&#128266;</span>
+        <span id="sound-label">Sound: On</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Wish Button (appears right after the first Happy New Year Khadi! burst) -->
+  <button id="open-wish-btn" class="wish-float-btn" type="button">
+    <span>💌</span>
+    <span>Open Abdul's Wish for 2027</span>
+  </button>
+
+  <!-- Floating WhatsApp Button (appears after Yes + "I LOVE YOU KHADI") -->
+  <a id="whatsapp-btn" class="whatsapp-float-btn" href="https://wa.me/233531874965" target="_blank" rel="noopener noreferrer">
+    <span>💬</span>
+    <span>Abdul is fully waiting for you, chat with him Please 💚</span>
+  </a>
+
+  <script>
+    (() => {
+      // =========================================================
+      // 1. GHANA TIMEZONE HELPERS (Africa/Accra, GMT / UTC+0)
+      // =========================================================
+      const GHANA_TZ = 'Africa/Accra';
+
+      const yearFormatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: GHANA_TZ,
+        year: 'numeric'
+      });
+
+      function getGhanaCurrentYear(nowMs = Date.now()) {
+        return parseInt(yearFormatter.format(new Date(nowMs)), 10);
+      }
+
+      // Ghana observes GMT (UTC+0) year-round with no DST
+      function getNextNewYearTarget(nowMs = Date.now()) {
+        const currentYear = getGhanaCurrentYear(nowMs);
+        const targetYear = currentYear + 1;
+        return {
+          year: targetYear,
+          timestamp: Date.UTC(targetYear, 0, 1, 0, 0, 0, 0)
+        };
+      }
+
+      function pad2(num) {
+        return String(Math.max(0, Math.floor(num))).padStart(2, '0');
+      }
+
+      // =========================================================
+      // 2. DOM REFERENCES & STATE
+      // =========================================================
+      const els = {
+        previewBanner: document.getElementById('preview-banner'),
+        countdownGrid: document.getElementById('countdown-grid'),
+        days: document.getElementById('days'),
+        hours: document.getElementById('hours'),
+        minutes: document.getElementById('minutes'),
+        seconds: document.getElementById('seconds'),
+        testBtn: document.getElementById('test-midnight-btn'),
+        testBtnLabel: document.getElementById('test-btn-label'),
+        returnBtn: document.getElementById('return-countdown-btn'),
+        soundBtn: document.getElementById('sound-toggle-btn'),
+        soundIcon: document.getElementById('sound-icon'),
+        soundLabel: document.getElementById('sound-label'),
+        openWishBtn: document.getElementById('open-wish-btn'),
+        whatsappBtn: document.getElementById('whatsapp-btn'),
+        wishKicker: document.getElementById('wish-kicker'),
+        wishTitle: document.getElementById('wish-title'),
+        wishMessage: document.getElementById('wish-message'),
+        wishActions: document.getElementById('wish-actions'),
+        yesBtn: document.getElementById('yes-btn'),
+        noBtn: document.getElementById('no-btn')
+      };
+
+      const REAL_CELEBRATION_SECONDS = 60;
+      const PREVIEW_COUNTDOWN_SECONDS = 5;
+
+      let liveTarget = getNextNewYearTarget();
+      let mode = 'live'; // 'live' | 'preview-countdown' | 'celebrating'
+      let isPreviewCelebration = false;
+      let previewTargetMs = 0;
+      let celebrationEndMs = 0;
+      let celebratedYear = liveTarget.year;
+      let lastSecondRendered = -1;
+
+      // Wish & Fireworks intensity state
+      // 'normal' | 'wish-surge' | 'wish-slow' | 'yes-super' | 'heartbreak-stop'
+      let fireworksIntensity = 'normal';
+      let wishSessionId = 0;
+      let wishOpen = false;
+      let noDodgingActive = false;
+
+      function updateHeading(year) {
+        document.title = `Tamale, Northern Ghana • ${year}`;
+      }
+
+      updateHeading(liveTarget.year);
+
+      // =========================================================
+      // 2.5. HYPER-REALISTIC PYROTECHNIC WEB AUDIO ENGINE
+      // =========================================================
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.reverbSend = null;
+          this.whiteBuffer = null;
+          this.brownBuffer = null;
+          this.enabled = true;
+          this.MAX_GAIN = 2.1;
+          this.lastSparkleSound = 0;
+          this.lastMiniBurstSound = 0;
+        }
+
+        createSoftClipCurve(amount = 2.6) {
+          const samples = 1024;
+          const curve = new Float32Array(samples);
+          for (let i = 0; i < samples; i++) {
+            const x = (i * 2) / samples - 1;
+            curve[i] = Math.tanh(x * amount) / Math.tanh(amount);
+          }
+          return curve;
+        }
+
+        createNightSkyReverb(ctx, duration = 2.8) {
+          const rate = ctx.sampleRate;
+          const length = Math.floor(rate * duration);
+          const impulse = ctx.createBuffer(2, length, rate);
+
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            let lp = 0;
+            for (let i = 0; i < length; i++) {
+              const t = i / length;
+              const env = Math.pow(1 - t, 2.35);
+              const white = Math.random() * 2 - 1;
+              const coeff = 0.08 + 0.55 * Math.pow(1 - t, 2);
+              lp = lp + coeff * (white - lp);
+              data[i] = lp * env;
+            }
+            const reflections = [0.032, 0.071, 0.135, 0.24, 0.39];
+            reflections.forEach((sec, idx) => {
+              const pos = Math.floor((sec + ch * 0.008) * rate);
+              if (pos < length) {
+                data[pos] += (Math.random() * 0.5 + 0.5) * (0.45 / (idx + 1));
+              }
+            });
+          }
+          return impulse;
+        }
+
+        ensureContext() {
+          if (!this.enabled) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.MAX_GAIN;
+
+            const shaper = this.ctx.createWaveShaper();
+            shaper.curve = this.createSoftClipCurve(2.4);
+            shaper.oversample = '2x';
+
+            const limiter = this.ctx.createDynamicsCompressor();
+            limiter.threshold.value = -2.5;
+            limiter.knee.value = 6;
+            limiter.ratio.value = 14;
+            limiter.attack.value = 0.002;
+            limiter.release.value = 0.16;
+
+            this.masterGain.connect(shaper);
+            shaper.connect(limiter);
+            limiter.connect(this.ctx.destination);
+
+            const convolver = this.ctx.createConvolver();
+            convolver.buffer = this.createNightSkyReverb(this.ctx, 2.8);
+            this.reverbSend = this.ctx.createGain();
+            this.reverbSend.gain.value = 0.62;
+            this.reverbSend.connect(convolver);
+            convolver.connect(this.masterGain);
+
+            const length = this.ctx.sampleRate * 3;
+            this.whiteBuffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+            this.brownBuffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+
+            const whiteData = this.whiteBuffer.getChannelData(0);
+            const brownData = this.brownBuffer.getChannelData(0);
+            let lastOut = 0;
+            for (let i = 0; i < length; i++) {
+              const w = Math.random() * 2 - 1;
+              whiteData[i] = w;
+              lastOut = (lastOut + 0.035 * w) / 1.035;
+              brownData[i] = Math.max(-1, Math.min(1, lastOut * 4.2));
+            }
+          }
+
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+
+        setEnabled(val) {
+          this.enabled = val;
+          if (val) this.ensureContext();
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(val ? this.MAX_GAIN : 0.0001, this.ctx.currentTime, 0.02);
+          }
+        }
+
+        createPanner(xNorm = 0.5, reverbAmount = 0.5) {
+          const out = this.ctx.createStereoPanner
+            ? this.ctx.createStereoPanner()
+            : this.ctx.createGain();
+          if (out.pan) {
+            out.pan.value = Math.max(-0.85, Math.min(0.85, (xNorm - 0.5) * 1.55));
+          }
+          out.connect(this.masterGain);
+          if (reverbAmount > 0 && this.reverbSend) {
+            const send = this.ctx.createGain();
+            send.gain.value = reverbAmount;
+            out.connect(send);
+            send.connect(this.reverbSend);
+          }
+          return out;
+        }
+
+        playTick(secondsLeft) {
+          const ctx = this.ensureContext();
+          if (!ctx || !this.whiteBuffer) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const freq = secondsLeft <= 3 ? 620 : 440;
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(120, now + 0.06);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.32, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+
+        playLaunch(xNorm = 0.5, flightSec = 0.68) {
+          const ctx = this.ensureContext();
+          if (!ctx || !this.whiteBuffer || !this.brownBuffer) return;
+          const now = ctx.currentTime;
+          const dest = this.createPanner(xNorm, 0.35);
+          const dur = Math.max(0.38, Math.min(1.15, flightSec));
+
+          // Hollow Mortar Tube Firing Thump
+          const mortarOsc = ctx.createOscillator();
+          const mortarGain = ctx.createGain();
+          mortarOsc.type = 'sine';
+          mortarOsc.frequency.setValueAtTime(165 + Math.random() * 35, now);
+          mortarOsc.frequency.exponentialRampToValueAtTime(42, now + 0.15);
+
+          mortarGain.gain.setValueAtTime(0.001, now);
+          mortarGain.gain.linearRampToValueAtTime(0.95, now + 0.006);
+          mortarGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+          mortarOsc.connect(mortarGain);
+          mortarGain.connect(dest);
+          mortarOsc.start(now);
+          mortarOsc.stop(now + 0.2);
+
+          const popSrc = ctx.createBufferSource();
+          popSrc.buffer = this.brownBuffer;
+          const popFilter = ctx.createBiquadFilter();
+          popFilter.type = 'bandpass';
+          popFilter.frequency.setValueAtTime(340 + Math.random() * 120, now);
+          popFilter.Q.value = 1.6;
+
+          const popGain = ctx.createGain();
+          popGain.gain.setValueAtTime(0.001, now);
+          popGain.gain.linearRampToValueAtTime(0.85, now + 0.005);
+          popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+          popSrc.connect(popFilter);
+          popFilter.connect(popGain);
+          popGain.connect(dest);
+          popSrc.start(now, Math.random() * 1.5, 0.15);
+
+          // Pressurized Rocket Ascent Whoosh
+          const whooshSrc = ctx.createBufferSource();
+          whooshSrc.buffer = this.whiteBuffer;
+          const whooshFilter = ctx.createBiquadFilter();
+          whooshFilter.type = 'bandpass';
+          whooshFilter.Q.value = 2.1;
+          whooshFilter.frequency.setValueAtTime(850 + Math.random() * 250, now + 0.02);
+          whooshFilter.frequency.exponentialRampToValueAtTime(3400 + Math.random() * 900, now + dur);
+
+          const whooshGain = ctx.createGain();
+          whooshGain.gain.setValueAtTime(0.001, now + 0.015);
+          whooshGain.gain.linearRampToValueAtTime(0.36, now + 0.09);
+          whooshGain.gain.setValueAtTime(0.28, now + dur * 0.7);
+          whooshGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          whooshSrc.connect(whooshFilter);
+          whooshFilter.connect(whooshGain);
+          whooshGain.connect(dest);
+          whooshSrc.start(now + 0.015, Math.random() * 1.4, dur);
+
+          // Burning Lift-Tail Sizzle
+          const sizzleSrc = ctx.createBufferSource();
+          sizzleSrc.buffer = this.whiteBuffer;
+          const sizzleHp = ctx.createBiquadFilter();
+          sizzleHp.type = 'highpass';
+          sizzleHp.frequency.value = 4200;
+
+          const sizzleGain = ctx.createGain();
+          sizzleGain.gain.setValueAtTime(0.001, now + 0.02);
+          sizzleGain.gain.linearRampToValueAtTime(0.14, now + 0.1);
+          sizzleGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          sizzleSrc.connect(sizzleHp);
+          sizzleHp.connect(sizzleGain);
+          sizzleGain.connect(dest);
+          sizzleSrc.start(now + 0.02, Math.random() * 1.4, dur);
+        }
+
+        playBurst(xNorm = 0.5, type = 'chrysanthemum', intensity = 1) {
+          const ctx = this.ensureContext();
+          if (!ctx || !this.whiteBuffer || !this.brownBuffer) return;
+          const now = ctx.currentTime;
+          const dest = this.createPanner(xNorm, 0.85);
+
+          // 1. Supersonic Snap/Crack
+          const crackSrc = ctx.createBufferSource();
+          crackSrc.buffer = this.whiteBuffer;
+          const crackFilter = ctx.createBiquadFilter();
+          crackFilter.type = 'bandpass';
+          crackFilter.frequency.setValueAtTime(1600 + Math.random() * 900, now);
+          crackFilter.Q.value = 0.7;
+
+          const crackGain = ctx.createGain();
+          crackGain.gain.setValueAtTime(0.001, now);
+          crackGain.gain.linearRampToValueAtTime(1.35 * intensity, now + 0.003);
+          crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+          crackSrc.connect(crackFilter);
+          crackFilter.connect(crackGain);
+          crackGain.connect(dest);
+          crackSrc.start(now, Math.random() * 1.8, 0.13);
+
+          // 2. Massive Sub-Bass Shockwave
+          const boomOsc = ctx.createOscillator();
+          const boomGain = ctx.createGain();
+          boomOsc.type = 'sine';
+          boomOsc.frequency.setValueAtTime(118 + Math.random() * 28, now);
+          boomOsc.frequency.exponentialRampToValueAtTime(24, now + 0.44);
+
+          boomGain.gain.setValueAtTime(0.001, now);
+          boomGain.gain.linearRampToValueAtTime(1.2 * intensity, now + 0.006);
+          boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+
+          boomOsc.connect(boomGain);
+          boomGain.connect(dest);
+          boomOsc.start(now);
+          boomOsc.stop(now + 0.55);
+
+          // 3. Deep Rolling Aerial Concussion Blast
+          const rumbleSrc = ctx.createBufferSource();
+          rumbleSrc.buffer = this.brownBuffer;
+          const rumbleLp = ctx.createBiquadFilter();
+          rumbleLp.type = 'lowpass';
+          rumbleLp.frequency.setValueAtTime(1800 + Math.random() * 800, now);
+          rumbleLp.frequency.exponentialRampToValueAtTime(115, now + 1.45);
+
+          const rumbleGain = ctx.createGain();
+          rumbleGain.gain.setValueAtTime(0.001, now);
+          rumbleGain.gain.linearRampToValueAtTime(1.4 * intensity, now + 0.01);
+          rumbleGain.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
+
+          rumbleSrc.connect(rumbleLp);
+          rumbleLp.connect(rumbleGain);
+          rumbleGain.connect(dest);
+          rumbleSrc.start(now, Math.random() * 1.1, 1.7);
+
+          // 4. Burning-Stars Sizzle & Crackle Clusters
+          const crackleCount =
+            type === 'crackle' ? 24 :
+            type === 'crossette' ? 16 :
+            type === 'willow' ? 14 : 8;
+
+          for (let i = 0; i < crackleCount; i++) {
+            const delay = 0.18 + Math.pow(Math.random(), 0.75) * (type === 'willow' ? 1.55 : 1.05);
+            const popDur = 0.022 + Math.random() * 0.04;
+            const spreadPan = Math.max(0.05, Math.min(0.95, xNorm + (Math.random() - 0.5) * 0.25));
+            const pDest = this.createPanner(spreadPan, 0.35);
+
+            const pSrc = ctx.createBufferSource();
+            pSrc.buffer = this.whiteBuffer;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 2600 + Math.random() * 4200;
+            bp.Q.value = 1.1 + Math.random() * 1.6;
+
+            const pGain = ctx.createGain();
+            const peak = (type === 'crackle' ? 0.42 : 0.26) * (0.55 + Math.random() * 0.65) * intensity;
+            pGain.gain.setValueAtTime(0.0001, now + delay);
+            pGain.gain.linearRampToValueAtTime(peak, now + delay + 0.003);
+            pGain.gain.exponentialRampToValueAtTime(0.0005, now + delay + popDur);
+
+            pSrc.connect(bp);
+            bp.connect(pGain);
+            pGain.connect(pDest);
+            pSrc.start(now + delay, Math.random() * 2.2, popDur + 0.015);
+          }
+        }
+
+        playMouseSparkle(xNorm = 0.5) {
+          const perfNow = performance.now();
+          if (perfNow - this.lastSparkleSound < 55) return;
+          this.lastSparkleSound = perfNow;
+
+          const ctx = this.ensureContext();
+          if (!ctx || !this.whiteBuffer) return;
+          const now = ctx.currentTime;
+          const dest = this.createPanner(xNorm, 0.18);
+
+          const src = ctx.createBufferSource();
+          src.buffer = this.whiteBuffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'bandpass';
+          hp.frequency.value = 4200 + Math.random() * 3800;
+          hp.Q.value = 1.8;
+
+          const dur = 0.028 + Math.random() * 0.032;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.18 + Math.random() * 0.1, now + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+
+          src.connect(hp);
+          hp.connect(gain);
+          gain.connect(dest);
+          src.start(now, Math.random() * 2.4, dur + 0.01);
+        }
+
+        playMiniBurst(xNorm = 0.5) {
+          const perfNow = performance.now();
+          if (perfNow - this.lastMiniBurstSound < 110) return;
+          this.lastMiniBurstSound = perfNow;
+
+          const ctx = this.ensureContext();
+          if (!ctx || !this.whiteBuffer || !this.brownBuffer) return;
+          const now = ctx.currentTime;
+          const dest = this.createPanner(xNorm, 0.5);
+
+          const src = ctx.createBufferSource();
+          src.buffer = this.whiteBuffer;
+          const bpf = ctx.createBiquadFilter();
+          bpf.type = 'bandpass';
+          bpf.frequency.setValueAtTime(1900 + Math.random() * 1400, now);
+          bpf.Q.value = 1.0;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.55, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+
+          src.connect(bpf);
+          bpf.connect(gain);
+          gain.connect(dest);
+          src.start(now, Math.random() * 2.0, 0.25);
+
+          const thump = ctx.createOscillator();
+          const tGain = ctx.createGain();
+          thump.type = 'sine';
+          thump.frequency.setValueAtTime(140, now);
+          thump.frequency.exponentialRampToValueAtTime(45, now + 0.14);
+          tGain.gain.setValueAtTime(0.001, now);
+          tGain.gain.linearRampToValueAtTime(0.45, now + 0.005);
+          tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          thump.connect(tGain);
+          tGain.connect(dest);
+          thump.start(now);
+          thump.stop(now + 0.2);
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      function updateSoundButtonUI() {
+        els.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
+        els.soundIcon.innerHTML = sound.enabled ? '&#128266;' : '&#128263;';
+        els.soundLabel.textContent = sound.enabled ? 'Sound: On' : 'Sound: Muted';
+      }
+
+      els.soundBtn.addEventListener('click', () => {
+        sound.setEnabled(!sound.enabled);
+        updateSoundButtonUI();
+      });
+
+      window.addEventListener('pointerdown', () => {
+        if (sound.enabled) sound.ensureContext();
+      }, { once: true });
+
+      // =========================================================
+      // 3. NORTHERN GREEN SMOCK FIREWORKS, TEXT, HEARTS & MOUSE ENGINE
+      // =========================================================
+      const canvas = document.getElementById('sky-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Northern Ghana Emerald, Mint, Gold & Romantic Accents
+      const SMOCK_COLORS = [
+        '#10B981', // Emerald Green
+        '#34D399', // Bright Jade
+        '#A7F3D0', // Mint Cotton Thread
+        '#FDE047', // Warm Gold Embroidery
+        '#FFFFFF', // Starlight White
+        '#059669'  // Deep Forest Green
+      ];
+
+      const LOVE_COLORS = [
+        '#FB7185', // Rose Pink
+        '#FF2A5F', // Vibrant Heart Crimson
+        '#FDE047', // Warm Gold
+        '#34D399', // Emerald Accent
+        '#FFFFFF', // Sparkle White
+        '#F472B6'  // Soft Pink
+      ];
+
+      const SHELL_TYPES = ['chrysanthemum', 'willow', 'ring', 'crackle', 'crossette'];
+
+      function activePalette() {
+        return fireworksIntensity === 'yes-super' ? LOVE_COLORS : SMOCK_COLORS;
+      }
+
+      // Text & Subtitle shape sampling cache (with delicate smaller subtitles!)
+      const textPointCache = new Map();
+
+      function sampleCanvasBlock(lines, fontSize, fontWeight, canvasW, canvasH, step, yOffset, isSub) {
+        const off = document.createElement('canvas');
+        off.width = canvasW;
+        off.height = canvasH;
+        const octx = off.getContext('2d');
+        octx.fillStyle = '#FFFFFF';
+        octx.font = `${fontWeight} ${fontSize}px Outfit, system-ui, -apple-system, sans-serif`;
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+
+        if (lines.length === 1) {
+          octx.fillText(lines[0], canvasW / 2, canvasH / 2);
+        } else {
+          const lineGap = fontSize * 1.16;
+          const startY = canvasH / 2 - ((lines.length - 1) * lineGap) / 2;
+          lines.forEach((line, idx) => {
+            octx.fillText(line, canvasW / 2, startY + idx * lineGap);
+          });
+        }
+
+        const img = octx.getImageData(0, 0, canvasW, canvasH).data;
+        const pts = [];
+        for (let y = 0; y < canvasH; y += step) {
+          for (let x = 0; x < canvasW; x += step) {
+            const alpha = img[(y * canvasW + x) * 4 + 3];
+            if (alpha > 125) {
+              pts.push({
+                dx: x - canvasW / 2,
+                dy: y - canvasH / 2 + yOffset,
+                isSub
+              });
+            }
+          }
+        }
+        return pts;
+      }
+
+      function getTextPoints(phrase) {
+        const isMobile = width < 640;
+        const cacheKey = `${phrase}_${isMobile ? 'sm' : 'lg'}`;
+        if (textPointCache.has(cacheKey)) return textPointCache.get(cacheKey);
+
+        let mainLines = [phrase];
+        let subtitle = null;
+
+        if (phrase === 'HAPPY NEW YEAR KHADI!') {
+          mainLines = ['HAPPY NEW YEAR', 'KHADI!'];
+          subtitle = 'Wishing you endless joy, peace & love in 2027';
+        } else if (phrase === 'I LOVE YOU KHADI') {
+          mainLines = ['I LOVE YOU', 'KHADI'];
+          subtitle = '2027 is going to be special for us';
+        } else if (phrase === 'THANK YOU') {
+          mainLines = ['THANK YOU'];
+        } else if (phrase === 'SORRY') {
+          mainLines = ['SORRY'];
+        }
+
+        const maxLineLen = Math.max(...mainLines.map(l => l.length));
+        let mainFont = isMobile ? 42 : 76;
+        if (maxLineLen >= 12) mainFont = isMobile ? 32 : 60;
+        else if (maxLineLen >= 9) mainFont = isMobile ? 38 : 68;
+
+        const canvasW = isMobile ? 360 : 780;
+        const mainH = mainLines.length > 1 ? (isMobile ? 118 : 185) : (isMobile ? 86 : 130);
+        const mainStep = isMobile ? 3 : 4;
+        const mainOffset = subtitle ? (isMobile ? -22 : -34) : 0;
+
+        let pts = sampleCanvasBlock(mainLines, mainFont, 800, canvasW, mainH, mainStep, mainOffset, false);
+
+        if (subtitle) {
+          // Delicate, noticeably smaller subtitle right underneath the main burst
+          const subFont = isMobile ? 14 : 23;
+          const subH = isMobile ? 40 : 54;
+          const subStep = 2;
+          const subOffset = (mainH / 2) + mainOffset + (isMobile ? 16 : 26);
+          const subPts = sampleCanvasBlock([subtitle], subFont, 600, canvasW, subH, subStep, subOffset, true);
+          pts = pts.concat(subPts);
+        }
+
+        textPointCache.set(cacheKey, pts);
+        return pts;
+      }
+
+      const stars = [];
+      const rockets = [];
+      const sparks = [];
+      const textSparks = [];
+      const flashes = [];
+      const confetti = [];
+      const mouseSeekers = [];
+
+      let lastAutoLaunch = 0;
+      let lastKhadiTextLaunch = 0;
+      let lastFrameTime = performance.now();
+
+      const pointer = {
+        x: 0,
+        y: 0,
+        prevX: 0,
+        prevY: 0,
+        active: false,
+        lastMoveTime: 0,
+        distAccum: 0
+      };
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStars();
+      }
+
+      function initStars() {
+        stars.length = 0;
+        const count = Math.min(135, Math.floor((width * height) / 11000));
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.45 + 0.35,
+            baseAlpha: Math.random() * 0.45 + 0.15,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.008
+          });
+        }
+      }
+
+      function launchRocket(targetX = null, targetY = null, forcedType = null, forcedText = null) {
+        const palette = activePalette();
+        const type = forcedType || (
+          fireworksIntensity === 'yes-super' && Math.random() < 0.25
+            ? 'heart'
+            : SHELL_TYPES[Math.floor(Math.random() * SHELL_TYPES.length)]
+        );
+        const isSpecialCentered = type === 'text' || type === 'heartbreak';
+
+        const startX = targetX !== null
+          ? Math.max(40, Math.min(width - 40, targetX + (Math.random() - 0.5) * 90))
+          : isSpecialCentered
+            ? width * 0.5 + (Math.random() - 0.5) * (width * 0.12)
+            : width * (0.08 + Math.random() * 0.84);
+
+        const destX = targetX !== null
+          ? targetX
+          : isSpecialCentered
+            ? width * 0.5
+            : startX + (Math.random() - 0.5) * 110;
+
+        const destY = targetY !== null
+          ? targetY
+          : isSpecialCentered
+            ? height * (type === 'heartbreak' ? 0.30 : 0.36)
+            : height * (0.10 + Math.random() * 0.44);
+
+        let color = palette[Math.floor(Math.random() * palette.length)];
+        if (type === 'heart') color = '#FB7185';
+        if (type === 'heartbreak') color = '#E11D48';
+
+        const flightFrames = (isSpecialCentered ? 38 : 30) + Math.random() * 14;
+        const gravity = 0.095;
+        const vx = (destX - startX) / flightFrames;
+        const vy = (destY - (height + 10) - 0.5 * gravity * flightFrames * flightFrames) / flightFrames;
+
+        rockets.push({
+          x: startX,
+          y: height + 10,
+          vx,
+          vy,
+          gravity,
+          targetY: destY,
+          color,
+          type,
+          textPayload: forcedText,
+          trail: []
+        });
+
+        sound.playLaunch(startX / Math.max(1, width), flightFrames / 60);
+      }
+
+      function addSpark(opts) {
+        if (sparks.length > 2800) return;
+        sparks.push({
+          x: opts.x,
+          y: opts.y,
+          vx: opts.vx,
+          vy: opts.vy,
+          drag: opts.drag ?? 0.972,
+          gravity: opts.gravity ?? 0.06,
+          alpha: 1,
+          decay: opts.decay ?? (0.011 + Math.random() * 0.01),
+          size: opts.size ?? (1.6 + Math.random() * 1.4),
+          color: opts.color,
+          flicker: opts.flicker ?? false,
+          splitAt: opts.splitAt ?? 0,
+          trail: [],
+          maxTrail: opts.maxTrail ?? 7
+        });
+      }
+
+      function explode(x, y, baseColor, type = 'chrysanthemum', scale = 1, textPayload = null) {
+        const palette = activePalette();
+
+        flashes.push({
+          x,
+          y,
+          radius: (140 + Math.random() * 75) * scale,
+          color: baseColor,
+          alpha: 0.44 * scale
+        });
+
+        if (scale >= 0.7) {
+          sound.playBurst(x / Math.max(1, width), (type === 'text' || type === 'heartbreak') ? 'crackle' : type, scale);
+        } else {
+          sound.playMiniBurst(x / Math.max(1, width));
+        }
+
+        // 1. Animated Text Sky-Writing Firework
+        if (type === 'text' && textPayload) {
+          // Quickly clear any previous sky-writing message so two messages never overlap
+          for (let i = 0; i < textSparks.length; i++) {
+            textSparks[i].phase = 'falling';
+            textSparks[i].holdFrames = 0;
+            textSparks[i].decay = Math.max(textSparks[i].decay, 0.085);
+          }
+
+          const pts = getTextPoints(textPayload);
+          const isThankYou = textPayload === 'THANK YOU';
+          const isLoveText = textPayload === 'I LOVE YOU KHADI' || isThankYou;
+          const isSorry = textPayload === 'SORRY';
+          const colors = isSorry
+            ? ['#94A3B8', '#CBD5E1', '#FB7185', '#E2E8F0']
+            : isLoveText
+              ? ['#FF2A5F', '#FB7185', '#FDE047', '#FFFFFF', '#F472B6']
+              : ['#10B981', '#34D399', '#FDE047', '#A7F3D0', '#FFFFFF'];
+
+          for (let i = 0; i < pts.length; i++) {
+            const pt = pts[i];
+            const col = pt.isSub
+              ? (isLoveText ? '#FFE4E6' : '#FEF08A')
+              : colors[Math.floor(Math.random() * colors.length)];
+            textSparks.push({
+              x,
+              y,
+              targetX: x + pt.dx,
+              targetY: y + pt.dy,
+              vx: 0,
+              vy: 0,
+              splitDir: 0,
+              phase: 'forming',
+              holdFrames: isThankYou
+                ? (52 + Math.random() * 14)
+                : ((isLoveText ? 140 : isSorry ? 135 : 135) + Math.random() * 30),
+              alpha: 1,
+              decay: isThankYou
+                ? (0.042 + Math.random() * 0.015)
+                : (isSorry ? 0.011 : 0.014 + Math.random() * 0.008),
+              size: pt.isSub
+                ? (width < 640 ? 1.15 : 1.35)
+                : (width < 640 ? 1.85 : 2.3),
+              color: col
+            });
+          }
+
+          // Outer framing sparkle ring
+          for (let i = 0; i < 34; i++) {
+            const angle = (Math.PI * 2 * i) / 34;
+            const spd = 4.6 + Math.random() * 2.4;
+            addSpark({
+              x, y,
+              vx: Math.cos(angle) * spd,
+              vy: Math.sin(angle) * spd,
+              drag: 0.96,
+              gravity: 0.04,
+              decay: 0.018 + Math.random() * 0.008,
+              size: 1.7,
+              color: colors[i % colors.length],
+              flicker: true,
+              maxTrail: 5
+            });
+          }
+          return;
+        }
+
+        // 2. Very Big Animated Heartbreak (Broken Heart splitting in two!)
+        if (type === 'heartbreak') {
+          const heartScale = width < 640 ? 6.5 : 10.5;
+          const totalPts = 170;
+          for (let i = 0; i < totalPts; i++) {
+            const t = (Math.PI * 2 * i) / totalPts;
+            const hx = 16 * Math.pow(Math.sin(t), 3) * heartScale;
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * heartScale;
+            const side = hx < 0 ? -1 : 1;
+            const col = Math.random() < 0.72 ? '#E11D48' : (Math.random() < 0.5 ? '#FB7185' : '#94A3B8');
+            textSparks.push({
+              x,
+              y,
+              targetX: x + hx,
+              targetY: y + hy,
+              vx: 0,
+              vy: 0,
+              splitDir: side,
+              isHeartbreak: true,
+              phase: 'forming',
+              holdFrames: 55, // Form whole heart briefly, then CRACK & split apart!
+              alpha: 1,
+              decay: 0.0095 + Math.random() * 0.005,
+              size: width < 640 ? 2.5 : 3.2,
+              color: col
+            });
+          }
+          // Jagged lightning crack down the center of the heart
+          const crackSteps = 26;
+          for (let i = 0; i < crackSteps; i++) {
+            const p = i / crackSteps;
+            const cy = (-6.5 + p * 18.5) * heartScale;
+            const cx = Math.sin(p * Math.PI * 5) * (heartScale * 1.45);
+            textSparks.push({
+              x,
+              y,
+              targetX: x + cx,
+              targetY: y + cy,
+              vx: 0,
+              vy: 0,
+              splitDir: 0,
+              isHeartbreak: true,
+              phase: 'forming',
+              holdFrames: 50,
+              alpha: 1,
+              decay: 0.018,
+              size: width < 640 ? 2.2 : 2.8,
+              color: '#FFFFFF'
+            });
+          }
+          return;
+        }
+
+        // 3. Romantic Full Heart Firework
+        if (type === 'heart') {
+          const heartScale = (width < 640 ? 3.2 : 4.8) * scale;
+          const count = 88;
+          for (let i = 0; i < count; i++) {
+            const t = (Math.PI * 2 * i) / count;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            addSpark({
+              x, y,
+              vx: (hx / 16) * (heartScale * 1.15),
+              vy: (hy / 16) * (heartScale * 1.15),
+              drag: 0.96,
+              gravity: 0.038,
+              decay: 0.011 + Math.random() * 0.005,
+              size: 2.3 * scale,
+              color: Math.random() < 0.7 ? '#FB7185' : '#FDE047',
+              flicker: true,
+              maxTrail: 8
+            });
+          }
+          return;
+        }
+
+        // 4. Northern Green Smock Concentric Ring Burst
+        if (type === 'ring') {
+          const rings = fireworksIntensity === 'yes-super'
+            ? [
+                { color: '#FF2A5F', speed: 5.5 * scale, count: Math.round(36 * scale) },
+                { color: '#FDE047', speed: 3.9 * scale, count: Math.round(28 * scale) },
+                { color: '#34D399', speed: 2.4 * scale, count: Math.round(20 * scale) }
+              ]
+            : [
+                { color: '#10B981', speed: 5.5 * scale, count: Math.round(36 * scale) },
+                { color: '#FDE047', speed: 3.9 * scale, count: Math.round(28 * scale) },
+                { color: '#A7F3D0', speed: 2.4 * scale, count: Math.round(20 * scale) }
+              ];
+          for (const ring of rings) {
+            for (let i = 0; i < ring.count; i++) {
+              const angle = (Math.PI * 2 * i) / ring.count;
+              const jitter = 0.95 + Math.random() * 0.1;
+              addSpark({
+                x, y,
+                vx: Math.cos(angle) * ring.speed * jitter,
+                vy: Math.sin(angle) * ring.speed * jitter,
+                drag: 0.968,
+                gravity: 0.045,
+                decay: 0.012 + Math.random() * 0.006,
+                size: 2.2 * scale,
+                color: ring.color,
+                maxTrail: 7
+              });
+            }
+          }
+          return;
+        }
+
+        // 5. Willow
+        if (type === 'willow') {
+          const count = Math.round((75 + Math.random() * 25) * scale);
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = (1.2 + Math.random() * 4.8) * scale;
+            addSpark({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              drag: 0.965,
+              gravity: 0.095,
+              decay: 0.0075 + Math.random() * 0.005,
+              size: (1.5 + Math.random() * 1.1) * scale,
+              color: Math.random() < 0.65 ? '#FDE047' : '#34D399',
+              flicker: true,
+              maxTrail: 10
+            });
+          }
+          return;
+        }
+
+        // 6. Crossette
+        if (type === 'crossette') {
+          const arms = Math.round(14 * scale);
+          for (let i = 0; i < arms; i++) {
+            const angle = (Math.PI * 2 * i) / arms + (Math.random() - 0.5) * 0.15;
+            const speed = (4.2 + Math.random() * 2.2) * scale;
+            addSpark({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              drag: 0.975,
+              gravity: 0.055,
+              decay: 0.015,
+              size: 2.8 * scale,
+              color: baseColor,
+              splitAt: 0.58,
+              maxTrail: 9
+            });
+          }
+          return;
+        }
+
+        // 7. Chrysanthemum / Crackle
+        const isCrackle = type === 'crackle';
+        const count = Math.round((85 + Math.random() * 40) * scale);
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (Math.pow(Math.random(), 0.45) * 6.2 + 0.8) * scale;
+          const color = Math.random() < 0.35
+            ? palette[Math.floor(Math.random() * palette.length)]
+            : baseColor;
+          addSpark({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            drag: 0.968,
+            gravity: 0.062,
+            decay: (isCrackle ? 0.013 : 0.011) + Math.random() * 0.009,
+            size: (1.5 + Math.random() * 1.5) * scale,
+            color,
+            flicker: isCrackle || Math.random() < 0.25,
+            maxTrail: isCrackle ? 6 : 9
+          });
+        }
+      }
+
+      // Mouse-following sparkler trail & mini-firework seekers
+      function spawnMouseTrailSpark(x, y, vxBase, vyBase) {
+        const palette = activePalette();
+        for (let i = 0; i < 3; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.7 + Math.random() * 2.1;
+          addSpark({
+            x: x + (Math.random() - 0.5) * 8,
+            y: y + (Math.random() - 0.5) * 8,
+            vx: Math.cos(angle) * speed + vxBase * 0.14,
+            vy: Math.sin(angle) * speed + vyBase * 0.14,
+            drag: 0.94,
+            gravity: 0.055,
+            decay: 0.028 + Math.random() * 0.018,
+            size: 1.4 + Math.random() * 1.2,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            flicker: true,
+            maxTrail: 5
+          });
+        }
+      }
+
+      function spawnMouseSeeker(targetX, targetY) {
+        if (mouseSeekers.length > 10) return;
+        const palette = activePalette();
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 55 + Math.random() * 65;
+        mouseSeekers.push({
+          x: targetX + Math.cos(angle) * dist,
+          y: targetY + Math.sin(angle) * dist + 25,
+          vx: (Math.random() - 0.5) * 4,
+          vy: -2 - Math.random() * 2.5,
+          life: 24 + Math.random() * 16,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          trail: []
+        });
+      }
+
+      // =========================================================
+      // 3.5. DODGING "NO" BUTTON LOGIC
+      // =========================================================
+      function dodgeNoButton(mouseX, mouseY) {
+        if (!noDodgingActive || els.noBtn.style.display === 'none') return;
+
+        // Reparent to document.body so position:fixed is strictly relative to the viewport (never clipped!)
+        if (els.noBtn.parentElement !== document.body) {
+          const curRect = els.noBtn.getBoundingClientRect();
+          document.body.appendChild(els.noBtn);
+          els.noBtn.classList.add('dodging');
+          els.noBtn.style.left = `${curRect.left}px`;
+          els.noBtn.style.top = `${curRect.top}px`;
+        }
+
+        const rect = els.noBtn.getBoundingClientRect();
+        const btnW = rect.width || 104;
+        const btnH = rect.height || 50;
+        const padX = 48;
+        const padTop = 48;
+        const padBottom = 115;
+        const maxX = Math.max(padX, window.innerWidth - btnW - padX);
+        const maxY = Math.max(padTop, window.innerHeight - btnH - padBottom);
+        const yesRect = els.yesBtn.getBoundingClientRect();
+
+        let bestX = Math.min(maxX, Math.max(padX, window.innerWidth * 0.25));
+        let bestY = Math.min(maxY, Math.max(padTop, window.innerHeight * 0.25));
+        let bestDist = -1;
+
+        // Sample strictly visible viewport spots far from the mouse & not overlapping Yes
+        for (let attempt = 0; attempt < 28; attempt++) {
+          const cx = padX + Math.random() * Math.max(10, maxX - padX);
+          const cy = padTop + Math.random() * Math.max(10, maxY - padTop);
+          const centerX = cx + btnW / 2;
+          const centerY = cy + btnH / 2;
+          const distMouse = Math.hypot(centerX - mouseX, centerY - mouseY);
+
+          const overlapsYes =
+            cx < yesRect.right + 28 &&
+            cx + btnW > yesRect.left - 28 &&
+            cy < yesRect.bottom + 28 &&
+            cy + btnH > yesRect.top - 28;
+
+          if (!overlapsYes && distMouse > bestDist) {
+            bestDist = distMouse;
+            bestX = cx;
+            bestY = cy;
+          }
+        }
+
+        els.noBtn.classList.add('dodging');
+        els.noBtn.style.left = `${Math.round(bestX)}px`;
+        els.noBtn.style.top = `${Math.round(bestY)}px`;
+      }
+
+      function checkNoButtonProximity(mouseX, mouseY) {
+        if (!noDodgingActive || els.noBtn.style.display === 'none') return;
+        const rect = els.noBtn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const dist = Math.hypot(mouseX - centerX, mouseY - centerY);
+        if (dist < 125) {
+          dodgeNoButton(mouseX, mouseY);
+        }
+      }
+
+      els.noBtn.addEventListener('mouseenter', (e) => {
+        if (noDodgingActive) dodgeNoButton(e.clientX, e.clientY);
+      });
+
+      function handlePointerMove(clientX, clientY) {
+        // Always check No-button dodge when wish is open
+        checkNoButtonProximity(clientX, clientY);
+
+        if (mode !== 'celebrating' || fireworksIntensity === 'heartbreak-stop') return;
+        const now = performance.now();
+        if (!pointer.active) {
+          pointer.prevX = clientX;
+          pointer.prevY = clientY;
+        }
+        const dx = clientX - pointer.prevX;
+        const dy = clientY - pointer.prevY;
+        const dist = Math.hypot(dx, dy);
+
+        pointer.x = clientX;
+        pointer.y = clientY;
+        pointer.active = true;
+        pointer.lastMoveTime = now;
+        pointer.distAccum += dist;
+
+        if (dist > 2) {
+          spawnMouseTrailSpark(clientX, clientY, dx, dy);
+          sound.playMouseSparkle(clientX / Math.max(1, width));
+        }
+
+        if (pointer.distAccum >= 75) {
+          pointer.distAccum = 0;
+          spawnMouseSeeker(clientX, clientY);
+        }
+
+        pointer.prevX = clientX;
+        pointer.prevY = clientY;
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        handlePointerMove(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (mode !== 'celebrating' || fireworksIntensity === 'heartbreak-stop') return;
+        if (e.target && e.target.closest('button, a')) return;
+        const palette = activePalette();
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const type = fireworksIntensity === 'yes-super' && Math.random() < 0.35
+          ? 'heart'
+          : SHELL_TYPES[Math.floor(Math.random() * SHELL_TYPES.length)];
+        explode(e.clientX, e.clientY, color, type, 1.05);
+      });
+
+      function spawnConfettiBurst(amount = 90) {
+        const palette = activePalette();
+        for (let i = 0; i < amount; i++) {
+          confetti.push({
+            x: Math.random() * width,
+            y: -20 - Math.random() * height * 0.35,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: Math.random() * 2.4 + 1.4,
+            w: Math.random() * 9 + 5,
+            h: Math.random() * 4.5 + 3,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.14,
+            tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: 0.08 + Math.random() * 0.08,
+            color: palette[Math.floor(Math.random() * 4)],
+            alpha: 1
+          });
+        }
+      }
+
+      function animateCanvas(ts) {
+        const dt = Math.min(2, Math.max(0.4, (ts - lastFrameTime) / 16.6667));
+        lastFrameTime = ts;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Twinkling Stars
+        ctx.globalCompositeOperation = 'source-over';
+        for (const s of stars) {
+          s.phase += s.speed * dt;
+          const alpha = s.baseAlpha + Math.sin(s.phase) * 0.22;
+          ctx.fillStyle = `rgba(236, 253, 245, ${Math.max(0.06, alpha)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Auto-launch fireworks according to current intensity
+        if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop') {
+          let interval = 320;
+          let dblChance = 0.65;
+          let tripleChance = 0.28;
+
+          if (fireworksIntensity === 'wish-surge') {
+            interval = 175;
+            dblChance = 0.85;
+            tripleChance = 0.55;
+          } else if (fireworksIntensity === 'wish-slow') {
+            interval = 1250;
+            dblChance = 0.2;
+            tripleChance = 0;
+          } else if (fireworksIntensity === 'yes-super') {
+            interval = 155;
+            dblChance = 0.9;
+            tripleChance = 0.62;
+          }
+
+          if (ts - lastAutoLaunch > interval) {
+            if (fireworksIntensity === 'normal' && ts - lastKhadiTextLaunch > 5500 && Math.random() < 0.45) {
+              launchRocket(null, null, 'text', 'HAPPY NEW YEAR KHADI!');
+              lastKhadiTextLaunch = ts;
+            } else {
+              launchRocket();
+            }
+
+            if (Math.random() < dblChance) {
+              setTimeout(() => {
+                if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop') launchRocket();
+              }, 95);
+            }
+            if (Math.random() < tripleChance) {
+              setTimeout(() => {
+                if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop') launchRocket();
+              }, 190);
+            }
+            lastAutoLaunch = ts;
+          }
+
+          if (fireworksIntensity !== 'wish-slow' && confetti.length < 95 && Math.random() < 0.28) {
+            spawnConfettiBurst(10);
+          }
+        }
+
+        // 3. Confetti
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += (c.vx + Math.sin(c.tilt) * 0.85) * dt;
+          c.y += c.vy * dt;
+          c.rot += c.rotSpeed * dt;
+          c.tilt += c.tiltSpeed * dt;
+
+          if (mode !== 'celebrating' || fireworksIntensity === 'heartbreak-stop') {
+            c.alpha -= 0.024 * dt;
+          }
+
+          if (c.y > height + 30 || c.alpha <= 0) {
+            confetti.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = c.alpha * 0.88;
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.scale(1, Math.cos(c.tilt));
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+
+        // Additive blending for luminous fireworks
+        ctx.globalCompositeOperation = 'lighter';
+
+        // 4. Sky Illumination Flashes
+        for (let i = flashes.length - 1; i >= 0; i--) {
+          const f = flashes[i];
+          f.alpha -= 0.024 * dt;
+          if (f.alpha <= 0) {
+            flashes.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+          grad.addColorStop(0, f.color);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = f.alpha;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 5. Rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 10) r.trail.shift();
+
+          r.x += r.vx * dt;
+          r.y += r.vy * dt;
+          r.vy += r.gravity * dt;
+
+          for (let j = 1; j < r.trail.length; j++) {
+            const p0 = r.trail[j - 1];
+            const p1 = r.trail[j];
+            ctx.globalAlpha = (j / r.trail.length) * 0.85;
+            ctx.strokeStyle = r.color;
+            ctx.lineWidth = (j / r.trail.length) * 2.8;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (r.y <= r.targetY || r.vy >= -0.35) {
+            explode(r.x, r.y, r.color, r.type, 1, r.textPayload);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // 6. Mouse-Following Mini-Firework Seekers
+        for (let i = mouseSeekers.length - 1; i >= 0; i--) {
+          const m = mouseSeekers[i];
+          m.trail.push({ x: m.x, y: m.y });
+          if (m.trail.length > 8) m.trail.shift();
+
+          const dx = pointer.x - m.x;
+          const dy = pointer.y - m.y;
+          m.vx = (m.vx + dx * 0.018 * dt) * Math.pow(0.92, dt);
+          m.vy = (m.vy + dy * 0.018 * dt) * Math.pow(0.92, dt);
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          m.life -= dt;
+
+          for (let j = 1; j < m.trail.length; j++) {
+            const p0 = m.trail[j - 1];
+            const p1 = m.trail[j];
+            ctx.globalAlpha = (j / m.trail.length) * 0.85;
+            ctx.strokeStyle = m.color;
+            ctx.lineWidth = (j / m.trail.length) * 2.4;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (m.life <= 0 || Math.hypot(dx, dy) < 16) {
+            const miniTypes = ['chrysanthemum', 'ring', 'crackle'];
+            explode(m.x, m.y, m.color, miniTypes[Math.floor(Math.random() * miniTypes.length)], 0.45);
+            mouseSeekers.splice(i, 1);
+          }
+        }
+
+        // 7. Regular Firework Sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > p.maxTrail) p.trail.shift();
+
+          const dragFactor = Math.pow(p.drag, dt);
+          p.vx *= dragFactor;
+          p.vy = p.vy * dragFactor + p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.alpha -= p.decay * dt;
+
+          if (p.splitAt > 0 && p.alpha <= p.splitAt) {
+            p.splitAt = 0;
+            const palette = activePalette();
+            for (let k = 0; k < 6; k++) {
+              const a = (Math.PI * 2 * k) / 6 + Math.random() * 0.4;
+              const spd = 1.6 + Math.random() * 1.4;
+              addSpark({
+                x: p.x, y: p.y,
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd,
+                drag: 0.96,
+                gravity: 0.06,
+                decay: 0.02 + Math.random() * 0.01,
+                size: 1.5,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                flicker: true,
+                maxTrail: 5
+              });
+            }
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          if (p.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          const twinkle = p.flicker && p.alpha < 0.65 ? (0.35 + Math.random() * 0.65) : 1;
+          const renderAlpha = Math.max(0, Math.min(1, p.alpha * twinkle));
+
+          if (p.trail.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let j = 1; j < p.trail.length; j++) {
+              ctx.lineTo(p.trail[j].x, p.trail[j].y);
+            }
+            ctx.lineTo(p.x, p.y);
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = Math.max(0.8, p.size * 0.72 * p.alpha);
+            ctx.globalAlpha = renderAlpha * 0.65;
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = renderAlpha;
+          ctx.fillStyle = p.alpha > 0.75 ? '#FFFFFF' : p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.7, p.size * (0.45 + 0.55 * p.alpha)), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 8. Text & Heartbreak Sparks
+        for (let i = textSparks.length - 1; i >= 0; i--) {
+          const ns = textSparks[i];
+          if (ns.phase === 'forming') {
+            const dx = ns.targetX - ns.x;
+            const dy = ns.targetY - ns.y;
+            const ease = 1 - Math.pow(0.84, dt);
+            ns.x += dx * ease;
+            ns.y += dy * ease;
+            if (Math.hypot(dx, dy) < 1.3) {
+              ns.x = ns.targetX;
+              ns.y = ns.targetY;
+              ns.phase = 'holding';
+            }
+          } else if (ns.phase === 'holding') {
+            ns.holdFrames -= dt;
+            ns.x = ns.targetX + (Math.random() - 0.5) * 0.9;
+            ns.y = ns.targetY + (Math.random() - 0.5) * 0.9;
+            if (ns.holdFrames <= 0) {
+              ns.phase = 'falling';
+              if (ns.isHeartbreak) {
+                // Split the two halves of the broken heart dramatically apart!
+                ns.vx = ns.splitDir * (1.8 + Math.random() * 1.1);
+                ns.vy = 0.4 + Math.random() * 0.8;
+              } else {
+                ns.vx = (Math.random() - 0.5) * 0.9;
+                ns.vy = Math.random() * 0.4;
+              }
+            }
+          } else {
+            ns.vx *= Math.pow(0.985, dt);
+            ns.vy += (ns.isHeartbreak ? 0.065 : 0.045) * dt;
+            ns.x += ns.vx * dt;
+            ns.y += ns.vy * dt;
+            ns.alpha -= ns.decay * dt;
+          }
+
+          if (ns.alpha <= 0) {
+            textSparks.splice(i, 1);
+            continue;
+          }
+
+          const twinkle = ns.phase === 'holding' ? (0.78 + Math.random() * 0.22) : (0.45 + Math.random() * 0.55);
+          ctx.globalAlpha = Math.max(0, Math.min(1, ns.alpha * twinkle));
+          ctx.fillStyle = ns.phase === 'forming' ? '#FFFFFF' : ns.color;
+          ctx.beginPath();
+          ctx.arc(ns.x, ns.y, ns.size * (0.6 + 0.4 * ns.alpha), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+        requestAnimationFrame(animateCanvas);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(animateCanvas);
+
+      // =========================================================
+      // 4. WISH INTERACTION FLOW (OPEN WISH, YES, NO/HEARTBREAK)
+      // =========================================================
+      function resetWishUI() {
+        wishOpen = false;
+        noDodgingActive = false;
+        fireworksIntensity = 'normal';
+        document.body.classList.remove('wish-open', 'love-mode', 'heartbreak-mode');
+        els.openWishBtn.classList.remove('visible');
+        els.whatsappBtn.classList.remove('visible');
+
+        // Reset wish card text & buttons
+        els.wishKicker.textContent = "Abdul's 2027 Wish ✨💚";
+        els.wishTitle.textContent = 'Abdul is wishing for you to be his girlfriend 💖';
+        els.wishMessage.textContent = 'Khadi, stepping into 2027 with you would mean the world to me. Will you be my girlfriend? 🌹✨';
+        els.wishActions.style.display = 'flex';
+        els.yesBtn.style.display = 'inline-flex';
+        els.noBtn.style.display = 'inline-flex';
+        els.noBtn.classList.remove('dodging');
+        els.noBtn.style.left = '';
+        els.noBtn.style.top = '';
+        if (els.noBtn.parentElement !== els.wishActions) {
+          els.wishActions.appendChild(els.noBtn);
+        }
+      }
+
+      function openAbdulWish() {
+        sound.ensureContext();
+        const sid = ++wishSessionId;
+        wishOpen = true;
+        noDodgingActive = true;
+        document.body.classList.add('wish-open');
+        document.body.classList.remove('love-mode', 'heartbreak-mode');
+        els.openWishBtn.classList.remove('visible');
+
+        // Fire more and more fireworks for 5 seconds, then slow down!
+        fireworksIntensity = 'wish-surge';
+        spawnConfettiBurst(110);
+
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          if (fireworksIntensity === 'wish-surge') {
+            fireworksIntensity = 'wish-slow';
+          }
+        }, 5000);
+      }
+
+      function handleYesClick() {
+        sound.ensureContext();
+        const sid = ++wishSessionId;
+        noDodgingActive = false;
+        fireworksIntensity = 'yes-super';
+
+        // Close the wish card so the entire sky displays the animated fireworks!
+        document.body.classList.remove('heartbreak-mode', 'wish-open');
+        document.body.classList.add('love-mode');
+
+        els.noBtn.style.display = 'none';
+        els.noBtn.classList.remove('dodging');
+        els.wishActions.style.display = 'none';
+
+        // Massive confetti & immediate romantic salvo
+        spawnConfettiBurst(180);
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            if (sid !== wishSessionId || mode !== 'celebrating') return;
+            launchRocket(null, null, i % 2 === 0 ? 'heart' : 'ring');
+          }, i * 140);
+        }
+
+        // Launch "THANK YOU" sky firework
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          launchRocket(width * 0.5, height * 0.36, 'text', 'THANK YOU');
+        }, 650);
+
+        // Followed cleanly by "I LOVE YOU KHADI" + smaller subtitle once "THANK YOU" clears
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          launchRocket(width * 0.5, height * 0.38, 'text', 'I LOVE YOU KHADI');
+        }, 3900);
+
+        // Reveal the noticeable WhatsApp chat button right after "I LOVE YOU KHADI" displays!
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          els.whatsappBtn.classList.add('visible');
+        }, 6800);
+
+        // Periodic romantic text encores during the 1-minute super fireworks show
+        const encoreSchedule = [
+          { ms: 15000, text: 'THANK YOU' },
+          { ms: 18500, text: 'I LOVE YOU KHADI' },
+          { ms: 33000, text: 'I LOVE YOU KHADI' },
+          { ms: 46000, text: 'THANK YOU' },
+          { ms: 49500, text: 'I LOVE YOU KHADI' }
+        ];
+        encoreSchedule.forEach((item) => {
+          setTimeout(() => {
+            if (sid !== wishSessionId || mode !== 'celebrating') return;
+            launchRocket(width * 0.5, height * 0.37, 'text', item.text);
+          }, item.ms);
+        });
+
+        // After 1 full minute (60s) of super fireworks, ease into a calm romantic pace
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          fireworksIntensity = 'wish-slow';
+        }, 60000);
+      }
+
+      function handleNoClick() {
+        sound.ensureContext();
+        const sid = ++wishSessionId;
+        noDodgingActive = false;
+        fireworksIntensity = 'heartbreak-stop';
+
+        document.body.classList.remove('love-mode');
+        document.body.classList.add('heartbreak-mode');
+
+        // Hide No button, leave ONLY Yes button alone!
+        els.noBtn.style.display = 'none';
+        els.noBtn.classList.remove('dodging');
+        els.wishActions.style.display = 'flex';
+        els.yesBtn.style.display = 'inline-flex';
+
+        els.wishKicker.textContent = 'Oh no... 💔';
+        els.wishTitle.textContent = 'This is going to be wild... 😅💔';
+        els.wishMessage.textContent = 'The sky just stopped for a second... Are you sure you don\'t want to click Yes? 💚💖';
+
+        // Clear any pending rockets so the heartbreak sequence takes center stage
+        rockets.length = 0;
+        mouseSeekers.length = 0;
+
+        // 1. Launch VERY BIG Heartbreak firework!
+        launchRocket(width * 0.5, height * 0.28, 'heartbreak');
+
+        // 2. Followed by "SORRY" firework, then everything stays completely stopped!
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          launchRocket(width * 0.5, height * 0.26, 'text', 'SORRY');
+        }, 2900);
+      }
+
+      els.openWishBtn.addEventListener('click', openAbdulWish);
+      els.yesBtn.addEventListener('click', handleYesClick);
+      els.noBtn.addEventListener('click', handleNoClick);
+
+      // =========================================================
+      // 5. MODE TRANSITIONS (LIVE, PREVIEW, CELEBRATION, ROLLOVER)
+      // =========================================================
+      function startCelebration(year, previewMode) {
+        const sid = ++wishSessionId;
+        mode = 'celebrating';
+        isPreviewCelebration = previewMode;
+        celebratedYear = year;
+        resetWishUI();
+
+        celebrationEndMs = previewMode ? 0 : Date.now() + REAL_CELEBRATION_SECONDS * 1000;
+
+        document.body.classList.add('celebrating');
+        els.previewBanner.classList.remove('visible');
+        els.countdownGrid.classList.remove('final-seconds');
+
+        els.testBtn.style.display = 'none';
+        els.returnBtn.style.display = 'inline-flex';
+
+        // Grand opening salvo + First "HAPPY NEW YEAR KHADI!" firework with smaller subtitle
+        spawnConfettiBurst(150);
+        lastKhadiTextLaunch = performance.now();
+        const openingTypes = ['ring', 'chrysanthemum', 'willow', 'crossette', 'crackle', 'ring'];
+        openingTypes.forEach((shellType, i) => {
+          setTimeout(() => {
+            if (sid !== wishSessionId || mode !== 'celebrating') return;
+            launchRocket(null, null, shellType);
+          }, i * 160);
+        });
+
+        // Fire the first "HAPPY NEW YEAR KHADI!" + smaller subtitle sky firework right in the center sky
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          launchRocket(width * 0.5, height * 0.37, 'text', 'HAPPY NEW YEAR KHADI!');
+        }, 450);
+
+        // Reveal the floating "Open Abdul's Wish for 2027" button right after the first burst blooms
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating' || wishOpen) return;
+          els.openWishBtn.classList.add('visible');
+        }, 2800);
+      }
+
+      function returnToLiveCountdown() {
+        wishSessionId++;
+        mode = 'live';
+        isPreviewCelebration = false;
+        resetWishUI();
+
+        liveTarget = getNextNewYearTarget();
+        updateHeading(liveTarget.year);
+
+        document.body.classList.remove('celebrating');
+        els.previewBanner.classList.remove('visible');
+        els.countdownGrid.classList.remove('final-seconds');
+
+        els.testBtn.style.display = 'inline-flex';
+        els.testBtnLabel.textContent = 'Test Midnight';
+        els.returnBtn.style.display = 'none';
+        rockets.length = 0;
+        mouseSeekers.length = 0;
+        textSparks.length = 0;
+        lastSecondRendered = -1;
+      }
+
+      function startPreviewMidnight() {
+        sound.ensureContext();
+        wishSessionId++;
+        mode = 'preview-countdown';
+        previewTargetMs = Date.now() + PREVIEW_COUNTDOWN_SECONDS * 1000;
+        els.previewBanner.classList.add('visible');
+        els.testBtn.style.display = 'none';
+        els.returnBtn.style.display = 'inline-flex';
+        lastSecondRendered = -1;
+      }
+
+      els.testBtn.addEventListener('click', startPreviewMidnight);
+      els.returnBtn.addEventListener('click', returnToLiveCountdown);
+
+      // =========================================================
+      // 6. MAIN TICK LOOP (COUNTDOWN + REAL-MIDNIGHT AUTO-ROLLOVER)
+      // =========================================================
+      function renderDigits(diffMs) {
+        const totalSeconds = Math.max(0, Math.ceil(diffMs / 1000));
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        els.days.textContent = days >= 100 ? String(days) : pad2(days);
+        els.hours.textContent = pad2(hours);
+        els.minutes.textContent = pad2(minutes);
+        els.seconds.textContent = pad2(seconds);
+
+        if (totalSeconds <= 10 && totalSeconds > 0) {
+          els.countdownGrid.classList.add('final-seconds');
+        } else {
+          els.countdownGrid.classList.remove('final-seconds');
+        }
+
+        if (seconds !== lastSecondRendered) {
+          lastSecondRendered = seconds;
+          els.seconds.classList.add('pulse');
+          setTimeout(() => els.seconds.classList.remove('pulse'), 180);
+          if (totalSeconds <= 10 && totalSeconds > 0) {
+            sound.playTick(totalSeconds);
+          }
+        }
+      }
+
+      function tick() {
+        const nowMs = Date.now();
+
+        if (mode === 'live') {
+          const diffMs = liveTarget.timestamp - nowMs;
+          if (diffMs <= 0) {
+            startCelebration(liveTarget.year, false);
+          } else {
+            renderDigits(diffMs);
+          }
+        } else if (mode === 'preview-countdown') {
+          const diffMs = previewTargetMs - nowMs;
+          if (diffMs <= 0) {
+            startCelebration(liveTarget.year, true);
+          } else {
+            renderDigits(diffMs);
+          }
+        } else if (mode === 'celebrating') {
+          // Only auto-rollover on real midnight when the wish flow isn't open
+          if (!isPreviewCelebration && !wishOpen) {
+            if (nowMs >= celebrationEndMs) {
+              returnToLiveCountdown();
+            }
+          }
+        }
+      }
+
+      tick();
+      setInterval(tick, 200);
+    })();
+  </script>
+</body>
+</html>
