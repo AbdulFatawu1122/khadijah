@@ -18,8 +18,8 @@
       --smock-cream: #ecfdf5;
       --smock-gold: #eab308;
       --smock-warm-gold: #fde047;
-      --love-rose: #fb7185;
-      --love-crimson: #e11d48;
+      --fun-cyan: #38bdf8;
+      --fun-orange: #fb923c;
       --card-bg: rgba(6, 32, 23, 0.74);
       --card-border: rgba(52, 211, 153, 0.28);
       --text-main: #ecfdf5;
@@ -96,6 +96,16 @@
       height: 100%;
       z-index: 15;
       pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    body.wish-fading #sky-canvas,
+    body.wish-open #sky-canvas {
+      opacity: 0;
+    }
+
+    body.wish-open.heartbreak-mode #sky-canvas {
+      opacity: 1;
     }
 
     body.celebrating {
@@ -148,8 +158,8 @@
       opacity: 0.25;
     }
 
-    body.love-mode .glow-center {
-      background: #fb7185;
+    body.party-mode .glow-center {
+      background: #fde047;
       opacity: 0.26;
     }
 
@@ -442,7 +452,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Floating "Open Abdul's Wish for 2027" Button — Centered & Always Above Fireworks */
+    /* Floating "Open Abdul Fatawu's Wish for 2027" Button — Centered & Always Above Fireworks */
     .wish-float-btn {
       position: fixed;
       bottom: 6.2rem;
@@ -490,13 +500,23 @@
       50% { transform: translate(-50%, -9px); }
     }
 
-    /* Floating WhatsApp CTA Button (appears after "I LOVE YOU KHADI") */
-    .whatsapp-float-btn {
+    /* Floating WhatsApp + Replay CTA Stack (appears after "CHEERS TO FRIENDSHIP!") */
+    .final-cta-stack {
       position: fixed;
-      bottom: 6.2rem;
+      bottom: 5.2rem;
       left: 50%;
       transform: translateX(-50%);
       z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      max-width: calc(100vw - 2rem);
+      pointer-events: none;
+    }
+
+    .whatsapp-float-btn {
+      pointer-events: auto;
       display: none;
       align-items: center;
       justify-content: center;
@@ -513,14 +533,19 @@
       letter-spacing: 0.015em;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
       text-align: center;
-      max-width: calc(100vw - 2rem);
+      max-width: 100%;
       cursor: pointer;
       box-shadow:
         0 14px 40px rgba(0, 0, 0, 0.72),
         0 0 0 4px rgba(4, 19, 13, 0.75),
         0 0 42px rgba(34, 197, 94, 0.65);
-      animation: floatWishCenter 2.2s ease-in-out infinite;
+      animation: floatGentle 2.2s ease-in-out infinite;
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
     }
 
     .whatsapp-float-btn.visible {
@@ -535,7 +560,41 @@
         0 0 56px rgba(253, 224, 71, 0.75);
     }
 
-    /* Abdul's Wish Card */
+    .replay-float-btn {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.55rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      background: rgba(6, 40, 29, 0.88);
+      color: #ecfdf5;
+      font-family: inherit;
+      font-size: clamp(0.88rem, 2vw, 0.98rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .replay-float-btn.visible {
+      display: inline-flex;
+    }
+
+    .replay-float-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: #ffffff;
+      background: rgba(6, 78, 59, 0.95);
+    }
+
+    /* Abdul Fatawu's Wish Card */
     .wish-panel {
       display: none;
       flex-direction: column;
@@ -553,7 +612,7 @@
           transparent 3px,
           transparent 26px
         ),
-        linear-gradient(145deg, rgba(6, 78, 59, 0.72), rgba(5, 22, 16, 0.92) 55%, rgba(225, 29, 72, 0.22));
+        linear-gradient(145deg, rgba(6, 78, 59, 0.72), rgba(5, 22, 16, 0.92) 55%, rgba(234, 179, 8, 0.2));
       border: 1.5px solid rgba(253, 224, 71, 0.52);
       backdrop-filter: blur(18px);
       box-shadow:
@@ -566,13 +625,13 @@
       display: flex;
     }
 
-    body.love-mode .wish-panel {
-      border-color: rgba(251, 113, 133, 0.75);
+    body.party-mode .wish-panel {
+      border-color: rgba(253, 224, 71, 0.75);
       background:
-        linear-gradient(145deg, rgba(6, 78, 59, 0.65), rgba(20, 12, 22, 0.9) 50%, rgba(225, 29, 72, 0.35));
+        linear-gradient(145deg, rgba(6, 78, 59, 0.68), rgba(10, 24, 28, 0.9) 50%, rgba(56, 189, 248, 0.25));
       box-shadow:
         0 24px 65px rgba(0, 0, 0, 0.65),
-        0 0 60px rgba(251, 113, 133, 0.35);
+        0 0 60px rgba(253, 224, 71, 0.32);
     }
 
     body.heartbreak-mode .wish-panel {
@@ -732,9 +791,17 @@
         padding: 1.25rem 0.75rem 1.05rem;
       }
 
-      .wish-float-btn,
-      .whatsapp-float-btn {
+      .wish-float-btn {
         bottom: 5.4rem;
+        font-size: 0.9rem;
+        padding: 0.88rem 1.25rem;
+      }
+
+      .final-cta-stack {
+        bottom: 4.8rem;
+      }
+
+      .whatsapp-float-btn {
         font-size: 0.9rem;
         padding: 0.88rem 1.25rem;
       }
@@ -799,47 +866,45 @@
       </div>
     </section>
 
-    <!-- Abdul's 2027 Wish View -->
+    <!-- Abdul Fatawu's 2027 Wish View -->
     <section id="wish-panel" class="wish-panel" aria-live="polite">
-      <div id="wish-kicker" class="wish-kicker">Abdul's 2027 Wish ✨💚</div>
-      <h2 id="wish-title" class="wish-title">Abdul is wishing for you to be his girlfriend 💖</h2>
+      <div id="wish-kicker" class="wish-kicker">Abdul Fatawu's 2027 Wish ✨💚</div>
+      <h2 id="wish-title" class="wish-title">Wishing you an amazing 2027🤝✨</h2>
       <p id="wish-message" class="wish-message">
-        Khadi, stepping into 2027 with you would mean the world to me. Will you be my girlfriend? 🌹✨
+        Khadi, I'm so glad to have you. Here's to more laughs, good memories, and an awesome 2027 together! Ready to rock 2027? 🌟🙌
       </p>
       <div id="wish-actions" class="wish-actions">
-        <button id="yes-btn" class="btn btn-yes" type="button">Yes 💖</button>
+        <button id="yes-btn" class="btn btn-yes" type="button">Yes, let's go! 🙌✨</button>
         <button id="no-btn" class="btn btn-no" type="button">No</button>
       </div>
     </section>
 
     <!-- Interactive Controls -->
     <div class="controls">
-      <button id="test-midnight-btn" class="btn btn-primary" type="button">
-        <span>&#10024;</span>
-        <span id="test-btn-label">Test Midnight</span>
-      </button>
       <button id="return-countdown-btn" class="btn btn-secondary" type="button" style="display: none;">
         <span>&#8634;</span>
         <span>Back to Live Countdown</span>
-      </button>
-      <button id="sound-toggle-btn" class="btn btn-secondary" type="button" aria-pressed="true">
-        <span id="sound-icon">&#128266;</span>
-        <span id="sound-label">Sound: On</span>
       </button>
     </div>
   </main>
 
   <!-- Floating Wish Button (appears right after the first Happy New Year Khadi! burst) -->
   <button id="open-wish-btn" class="wish-float-btn" type="button">
-    <span>💌</span>
-    <span>Open Abdul's Wish for 2027</span>
+    <span>✨</span>
+    <span>Open Abdul Fatawu's Wish for 2027</span>
   </button>
 
-  <!-- Floating WhatsApp Button (appears after Yes + "I LOVE YOU KHADI") -->
-  <a id="whatsapp-btn" class="whatsapp-float-btn" href="https://wa.me/233531874965" target="_blank" rel="noopener noreferrer">
-    <span>💬</span>
-    <span>Abdul is fully waiting for you, chat with him Please 💚</span>
-  </a>
+  <!-- Floating WhatsApp & Replay Buttons (appear after Yes + "CHEERS TO FRIENDSHIP!") -->
+  <div class="final-cta-stack">
+    <a id="whatsapp-btn" class="whatsapp-float-btn" href="https://wa.me/233531874965" target="_blank" rel="noopener noreferrer">
+      <span>💬</span>
+      <span>Tell Abdul Fatawu your 2027 wish, he is waiting 💚</span>
+    </a>
+    <button id="replay-btn" class="replay-float-btn" type="button">
+      <span>&#8635;</span>
+      <span>Replay</span>
+    </button>
+  </div>
 
   <script>
     (() => {
@@ -881,14 +946,10 @@
         hours: document.getElementById('hours'),
         minutes: document.getElementById('minutes'),
         seconds: document.getElementById('seconds'),
-        testBtn: document.getElementById('test-midnight-btn'),
-        testBtnLabel: document.getElementById('test-btn-label'),
         returnBtn: document.getElementById('return-countdown-btn'),
-        soundBtn: document.getElementById('sound-toggle-btn'),
-        soundIcon: document.getElementById('sound-icon'),
-        soundLabel: document.getElementById('sound-label'),
         openWishBtn: document.getElementById('open-wish-btn'),
         whatsappBtn: document.getElementById('whatsapp-btn'),
+        replayBtn: document.getElementById('replay-btn'),
         wishKicker: document.getElementById('wish-kicker'),
         wishTitle: document.getElementById('wish-title'),
         wishMessage: document.getElementById('wish-message'),
@@ -1315,23 +1376,12 @@
 
       const sound = new SoundEngine();
 
-      function updateSoundButtonUI() {
-        els.soundBtn.setAttribute('aria-pressed', String(sound.enabled));
-        els.soundIcon.innerHTML = sound.enabled ? '&#128266;' : '&#128263;';
-        els.soundLabel.textContent = sound.enabled ? 'Sound: On' : 'Sound: Muted';
-      }
-
-      els.soundBtn.addEventListener('click', () => {
-        sound.setEnabled(!sound.enabled);
-        updateSoundButtonUI();
-      });
-
       window.addEventListener('pointerdown', () => {
         if (sound.enabled) sound.ensureContext();
       }, { once: true });
 
       // =========================================================
-      // 3. NORTHERN GREEN SMOCK FIREWORKS, TEXT, HEARTS & MOUSE ENGINE
+      // 3. NORTHERN GREEN SMOCK FIREWORKS, TEXT, FUN SHAPES & MOUSE ENGINE
       // =========================================================
       const canvas = document.getElementById('sky-canvas');
       const ctx = canvas.getContext('2d');
@@ -1340,7 +1390,7 @@
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Northern Ghana Emerald, Mint, Gold & Romantic Accents
+      // Northern Ghana Emerald, Mint, Gold & Festive Party Accents
       const SMOCK_COLORS = [
         '#10B981', // Emerald Green
         '#34D399', // Bright Jade
@@ -1350,19 +1400,20 @@
         '#059669'  // Deep Forest Green
       ];
 
-      const LOVE_COLORS = [
-        '#FB7185', // Rose Pink
-        '#FF2A5F', // Vibrant Heart Crimson
-        '#FDE047', // Warm Gold
-        '#34D399', // Emerald Accent
-        '#FFFFFF', // Sparkle White
-        '#F472B6'  // Soft Pink
+      const FUN_COLORS = [
+        '#FDE047', // Bright Gold
+        '#38BDF8', // Electric Sky Cyan
+        '#34D399', // Vibrant Emerald
+        '#FB923C', // Festive Tangerine
+        '#C084FC', // Party Violet
+        '#FFFFFF'  // Sparkle White
       ];
 
       const SHELL_TYPES = ['chrysanthemum', 'willow', 'ring', 'crackle', 'crossette'];
+      const FUN_SHAPES = ['smiley', 'star', 'spiral'];
 
       function activePalette() {
-        return fireworksIntensity === 'yes-super' ? LOVE_COLORS : SMOCK_COLORS;
+        return fireworksIntensity === 'yes-super' ? FUN_COLORS : SMOCK_COLORS;
       }
 
       // Text & Subtitle shape sampling cache (with delicate smaller subtitles!)
@@ -1415,14 +1466,14 @@
 
         if (phrase === 'HAPPY NEW YEAR KHADI!') {
           mainLines = ['HAPPY NEW YEAR', 'KHADI!'];
-          subtitle = 'Wishing you endless joy, peace & love in 2027';
-        } else if (phrase === 'I LOVE YOU KHADI') {
-          mainLines = ['I LOVE YOU', 'KHADI'];
-          subtitle = '2027 is going to be special for us';
+          subtitle = 'Wishing you endless joy, peace & good vibes in 2027';
+        } else if (phrase === 'CHEERS TO FRIENDSHIP!') {
+          mainLines = ['CHEERS TO', 'FRIENDSHIP!'];
+          subtitle = "Khadi, here's to a fun 2027 as friends!";
         } else if (phrase === 'THANK YOU') {
           mainLines = ['THANK YOU'];
-        } else if (phrase === 'SORRY') {
-          mainLines = ['SORRY'];
+        } else if (phrase === 'AWW...') {
+          mainLines = ['AWW...'];
         }
 
         const maxLineLen = Math.max(...mainLines.map(l => l.length));
@@ -1501,11 +1552,11 @@
       function launchRocket(targetX = null, targetY = null, forcedType = null, forcedText = null) {
         const palette = activePalette();
         const type = forcedType || (
-          fireworksIntensity === 'yes-super' && Math.random() < 0.25
-            ? 'heart'
+          fireworksIntensity === 'yes-super' && Math.random() < 0.35
+            ? FUN_SHAPES[Math.floor(Math.random() * FUN_SHAPES.length)]
             : SHELL_TYPES[Math.floor(Math.random() * SHELL_TYPES.length)]
         );
-        const isSpecialCentered = type === 'text' || type === 'heartbreak';
+        const isSpecialCentered = type === 'text' || type === 'oops';
 
         const startX = targetX !== null
           ? Math.max(40, Math.min(width - 40, targetX + (Math.random() - 0.5) * 90))
@@ -1522,12 +1573,14 @@
         const destY = targetY !== null
           ? targetY
           : isSpecialCentered
-            ? height * (type === 'heartbreak' ? 0.30 : 0.36)
+            ? height * (type === 'oops' ? 0.30 : 0.36)
             : height * (0.10 + Math.random() * 0.44);
 
         let color = palette[Math.floor(Math.random() * palette.length)];
-        if (type === 'heart') color = '#FB7185';
-        if (type === 'heartbreak') color = '#E11D48';
+        if (type === 'smiley') color = '#FDE047';
+        if (type === 'star') color = '#38BDF8';
+        if (type === 'spiral') color = '#C084FC';
+        if (type === 'oops') color = '#FDE047';
 
         const flightFrames = (isSpecialCentered ? 38 : 30) + Math.random() * 14;
         const gravity = 0.095;
@@ -1582,7 +1635,7 @@
         });
 
         if (scale >= 0.7) {
-          sound.playBurst(x / Math.max(1, width), (type === 'text' || type === 'heartbreak') ? 'crackle' : type, scale);
+          sound.playBurst(x / Math.max(1, width), (type === 'text' || type === 'oops') ? 'crackle' : type, scale);
         } else {
           sound.playMiniBurst(x / Math.max(1, width));
         }
@@ -1598,18 +1651,18 @@
 
           const pts = getTextPoints(textPayload);
           const isThankYou = textPayload === 'THANK YOU';
-          const isLoveText = textPayload === 'I LOVE YOU KHADI' || isThankYou;
-          const isSorry = textPayload === 'SORRY';
-          const colors = isSorry
-            ? ['#94A3B8', '#CBD5E1', '#FB7185', '#E2E8F0']
-            : isLoveText
-              ? ['#FF2A5F', '#FB7185', '#FDE047', '#FFFFFF', '#F472B6']
+          const isPartyText = textPayload === 'CHEERS TO FRIENDSHIP!' || isThankYou;
+          const isAww = textPayload === 'AWW...';
+          const colors = isAww
+            ? ['#94A3B8', '#CBD5E1', '#FDE047', '#E2E8F0']
+            : isPartyText
+              ? ['#FDE047', '#38BDF8', '#34D399', '#FB923C', '#FFFFFF']
               : ['#10B981', '#34D399', '#FDE047', '#A7F3D0', '#FFFFFF'];
 
           for (let i = 0; i < pts.length; i++) {
             const pt = pts[i];
             const col = pt.isSub
-              ? (isLoveText ? '#FFE4E6' : '#FEF08A')
+              ? (isPartyText ? '#FEF08A' : '#A7F3D0')
               : colors[Math.floor(Math.random() * colors.length)];
             textSparks.push({
               x,
@@ -1622,11 +1675,11 @@
               phase: 'forming',
               holdFrames: isThankYou
                 ? (52 + Math.random() * 14)
-                : ((isLoveText ? 140 : isSorry ? 135 : 135) + Math.random() * 30),
+                : ((isPartyText ? 140 : isAww ? 135 : 135) + Math.random() * 30),
               alpha: 1,
               decay: isThankYou
                 ? (0.042 + Math.random() * 0.015)
-                : (isSorry ? 0.011 : 0.014 + Math.random() * 0.008),
+                : (isAww ? 0.011 : 0.014 + Math.random() * 0.008),
               size: pt.isSub
                 ? (width < 640 ? 1.15 : 1.35)
                 : (width < 640 ? 1.85 : 2.3),
@@ -1654,79 +1707,207 @@
           return;
         }
 
-        // 2. Very Big Animated Heartbreak (Broken Heart splitting in two!)
-        if (type === 'heartbreak') {
-          const heartScale = width < 640 ? 6.5 : 10.5;
-          const totalPts = 170;
-          for (let i = 0; i < totalPts; i++) {
-            const t = (Math.PI * 2 * i) / totalPts;
-            const hx = 16 * Math.pow(Math.sin(t), 3) * heartScale;
-            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * heartScale;
-            const side = hx < 0 ? -1 : 1;
-            const col = Math.random() < 0.72 ? '#E11D48' : (Math.random() < 0.5 ? '#FB7185' : '#94A3B8');
+        // 2. Playful Giant Pouty/Surprised Face (when "No" is clicked)
+        if (type === 'oops') {
+          const faceR = width < 640 ? 78 : 122;
+          // Outer circle
+          const ringPts = 96;
+          for (let i = 0; i < ringPts; i++) {
+            const t = (Math.PI * 2 * i) / ringPts;
+            const fx = Math.cos(t) * faceR;
+            const fy = Math.sin(t) * faceR;
             textSparks.push({
               x,
               y,
-              targetX: x + hx,
-              targetY: y + hy,
+              targetX: x + fx,
+              targetY: y + fy,
               vx: 0,
               vy: 0,
-              splitDir: side,
+              splitDir: fx < 0 ? -1 : 1,
               isHeartbreak: true,
               phase: 'forming',
-              holdFrames: 55, // Form whole heart briefly, then CRACK & split apart!
+              holdFrames: 55,
               alpha: 1,
-              decay: 0.0095 + Math.random() * 0.005,
-              size: width < 640 ? 2.5 : 3.2,
-              color: col
+              decay: 0.01 + Math.random() * 0.005,
+              size: width < 640 ? 2.4 : 3.0,
+              color: Math.random() < 0.75 ? '#FDE047' : '#94A3B8'
             });
           }
-          // Jagged lightning crack down the center of the heart
-          const crackSteps = 26;
-          for (let i = 0; i < crackSteps; i++) {
-            const p = i / crackSteps;
-            const cy = (-6.5 + p * 18.5) * heartScale;
-            const cx = Math.sin(p * Math.PI * 5) * (heartScale * 1.45);
+          // Two surprised eyes
+          const eyeOffsets = [{ ex: -faceR * 0.34, ey: -faceR * 0.22 }, { ex: faceR * 0.34, ey: -faceR * 0.22 }];
+          for (const eye of eyeOffsets) {
+            for (let i = 0; i < 14; i++) {
+              const a = (Math.PI * 2 * i) / 14;
+              const er = faceR * 0.09;
+              textSparks.push({
+                x,
+                y,
+                targetX: x + eye.ex + Math.cos(a) * er,
+                targetY: y + eye.ey + Math.sin(a) * er,
+                vx: 0,
+                vy: 0,
+                splitDir: eye.ex < 0 ? -1 : 1,
+                isHeartbreak: true,
+                phase: 'forming',
+                holdFrames: 55,
+                alpha: 1,
+                decay: 0.011,
+                size: width < 640 ? 2.2 : 2.8,
+                color: '#FFFFFF'
+              });
+            }
+          }
+          // Playful pouty frown arc
+          const frownPts = 32;
+          for (let i = 0; i < frownPts; i++) {
+            const p = i / (frownPts - 1);
+            const angle = Math.PI * 1.18 + p * (Math.PI * 0.64);
+            const mx = Math.cos(angle) * (faceR * 0.44);
+            const my = faceR * 0.48 + Math.sin(angle) * (faceR * 0.36);
             textSparks.push({
               x,
               y,
-              targetX: x + cx,
-              targetY: y + cy,
+              targetX: x + mx,
+              targetY: y + my,
               vx: 0,
               vy: 0,
               splitDir: 0,
               isHeartbreak: true,
               phase: 'forming',
-              holdFrames: 50,
+              holdFrames: 55,
               alpha: 1,
-              decay: 0.018,
-              size: width < 640 ? 2.2 : 2.8,
-              color: '#FFFFFF'
+              decay: 0.012,
+              size: width < 640 ? 2.3 : 2.9,
+              color: '#38BDF8'
             });
           }
           return;
         }
 
-        // 3. Romantic Full Heart Firework
-        if (type === 'heart') {
-          const heartScale = (width < 640 ? 3.2 : 4.8) * scale;
-          const count = 88;
-          for (let i = 0; i < count; i++) {
-            const t = (Math.PI * 2 * i) / count;
-            const hx = 16 * Math.pow(Math.sin(t), 3);
-            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        // 3a. Fun Animated Smiley Face Firework
+        if (type === 'smiley') {
+          const rSpeed = (width < 640 ? 3.8 : 5.2) * scale;
+          // Outer golden ring
+          const ringCount = 54;
+          for (let i = 0; i < ringCount; i++) {
+            const a = (Math.PI * 2 * i) / ringCount;
             addSpark({
               x, y,
-              vx: (hx / 16) * (heartScale * 1.15),
-              vy: (hy / 16) * (heartScale * 1.15),
+              vx: Math.cos(a) * rSpeed,
+              vy: Math.sin(a) * rSpeed,
               drag: 0.96,
-              gravity: 0.038,
-              decay: 0.011 + Math.random() * 0.005,
+              gravity: 0.036,
+              decay: 0.011 + Math.random() * 0.004,
               size: 2.3 * scale,
-              color: Math.random() < 0.7 ? '#FB7185' : '#FDE047',
+              color: i % 5 === 0 ? '#FFFFFF' : '#FDE047',
               flicker: true,
-              maxTrail: 8
+              maxTrail: 7
             });
+          }
+          // Two bright eyes
+          const eyes = [
+            { vx: -rSpeed * 0.36, vy: -rSpeed * 0.28 },
+            { vx: rSpeed * 0.36, vy: -rSpeed * 0.28 }
+          ];
+          for (const eye of eyes) {
+            for (let i = 0; i < 8; i++) {
+              const a = (Math.PI * 2 * i) / 8;
+              addSpark({
+                x, y,
+                vx: eye.vx + Math.cos(a) * (rSpeed * 0.07),
+                vy: eye.vy + Math.sin(a) * (rSpeed * 0.07),
+                drag: 0.96,
+                gravity: 0.036,
+                decay: 0.011,
+                size: 2.4 * scale,
+                color: '#38BDF8',
+                flicker: true,
+                maxTrail: 6
+              });
+            }
+          }
+          // Big happy smile arc
+          const smileCount = 24;
+          for (let i = 0; i < smileCount; i++) {
+            const p = i / (smileCount - 1);
+            const a = Math.PI * 0.16 + p * (Math.PI * 0.68);
+            addSpark({
+              x, y,
+              vx: Math.cos(a) * (rSpeed * 0.56),
+              vy: Math.sin(a) * (rSpeed * 0.56) + rSpeed * 0.04,
+              drag: 0.96,
+              gravity: 0.036,
+              decay: 0.011,
+              size: 2.3 * scale,
+              color: '#34D399',
+              flicker: true,
+              maxTrail: 7
+            });
+          }
+          return;
+        }
+
+        // 3b. Fun Animated 5-Pointed Shooting Star Firework
+        if (type === 'star') {
+          const outerR = (width < 640 ? 4.4 : 6.2) * scale;
+          const innerR = outerR * 0.44;
+          const points = 5;
+          const segSteps = 10;
+          const starCol = Math.random() < 0.5 ? '#38BDF8' : '#FDE047';
+          const vertices = [];
+          for (let i = 0; i < points * 2; i++) {
+            const rad = i % 2 === 0 ? outerR : innerR;
+            const a = -Math.PI / 2 + (Math.PI * i) / points;
+            vertices.push({ vx: Math.cos(a) * rad, vy: Math.sin(a) * rad });
+          }
+          for (let i = 0; i < vertices.length; i++) {
+            const v1 = vertices[i];
+            const v2 = vertices[(i + 1) % vertices.length];
+            for (let s = 0; s < segSteps; s++) {
+              const t = s / segSteps;
+              addSpark({
+                x, y,
+                vx: v1.vx + (v2.vx - v1.vx) * t,
+                vy: v1.vy + (v2.vy - v1.vy) * t,
+                drag: 0.962,
+                gravity: 0.038,
+                decay: 0.011 + Math.random() * 0.004,
+                size: (s === 0 ? 2.7 : 2.1) * scale,
+                color: s === 0 ? '#FFFFFF' : starCol,
+                flicker: true,
+                maxTrail: 8
+              });
+            }
+          }
+          return;
+        }
+
+        // 3c. Fun Animated Party Spiral / Pinwheel Firework
+        if (type === 'spiral') {
+          const arms = 6;
+          const sparksPerArm = 16;
+          const baseRot = Math.random() * Math.PI * 2;
+          const maxSpd = (width < 640 ? 4.6 : 6.4) * scale;
+          for (let arm = 0; arm < arms; arm++) {
+            const armColor = FUN_COLORS[arm % FUN_COLORS.length];
+            const armAngle = baseRot + (Math.PI * 2 * arm) / arms;
+            for (let j = 1; j <= sparksPerArm; j++) {
+              const frac = j / sparksPerArm;
+              const twist = armAngle + frac * 1.35;
+              const spd = maxSpd * frac;
+              addSpark({
+                x, y,
+                vx: Math.cos(twist) * spd,
+                vy: Math.sin(twist) * spd,
+                drag: 0.965,
+                gravity: 0.04,
+                decay: 0.01 + Math.random() * 0.005,
+                size: (1.7 + frac * 1.1) * scale,
+                color: j === sparksPerArm ? '#FFFFFF' : armColor,
+                flicker: true,
+                maxTrail: 9
+              });
+            }
           }
           return;
         }
@@ -1735,8 +1916,8 @@
         if (type === 'ring') {
           const rings = fireworksIntensity === 'yes-super'
             ? [
-                { color: '#FF2A5F', speed: 5.5 * scale, count: Math.round(36 * scale) },
-                { color: '#FDE047', speed: 3.9 * scale, count: Math.round(28 * scale) },
+                { color: '#FDE047', speed: 5.5 * scale, count: Math.round(36 * scale) },
+                { color: '#38BDF8', speed: 3.9 * scale, count: Math.round(28 * scale) },
                 { color: '#34D399', speed: 2.4 * scale, count: Math.round(20 * scale) }
               ]
             : [
@@ -1944,7 +2125,7 @@
         // Always check No-button dodge when wish is open
         checkNoButtonProximity(clientX, clientY);
 
-        if (mode !== 'celebrating' || fireworksIntensity === 'heartbreak-stop') return;
+        if (mode !== 'celebrating' || fireworksIntensity === 'heartbreak-stop' || fireworksIntensity === 'wish-paused') return;
         const now = performance.now();
         if (!pointer.active) {
           pointer.prevX = clientX;
@@ -1985,12 +2166,12 @@
       }, { passive: true });
 
       window.addEventListener('pointerdown', (e) => {
-        if (mode !== 'celebrating' || fireworksIntensity === 'heartbreak-stop') return;
+        if (mode !== 'celebrating' || fireworksIntensity === 'heartbreak-stop' || fireworksIntensity === 'wish-paused') return;
         if (e.target && e.target.closest('button, a')) return;
         const palette = activePalette();
         const color = palette[Math.floor(Math.random() * palette.length)];
-        const type = fireworksIntensity === 'yes-super' && Math.random() < 0.35
-          ? 'heart'
+        const type = fireworksIntensity === 'yes-super' && Math.random() < 0.4
+          ? FUN_SHAPES[Math.floor(Math.random() * FUN_SHAPES.length)]
           : SHELL_TYPES[Math.floor(Math.random() * SHELL_TYPES.length)];
         explode(e.clientX, e.clientY, color, type, 1.05);
       });
@@ -2033,7 +2214,7 @@
         }
 
         // 2. Auto-launch fireworks according to current intensity
-        if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop') {
+        if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop' && fireworksIntensity !== 'wish-paused') {
           let interval = 320;
           let dblChance = 0.65;
           let tripleChance = 0.28;
@@ -2062,12 +2243,12 @@
 
             if (Math.random() < dblChance) {
               setTimeout(() => {
-                if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop') launchRocket();
+                if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop' && fireworksIntensity !== 'wish-paused') launchRocket();
               }, 95);
             }
             if (Math.random() < tripleChance) {
               setTimeout(() => {
-                if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop') launchRocket();
+                if (mode === 'celebrating' && fireworksIntensity !== 'heartbreak-stop' && fireworksIntensity !== 'wish-paused') launchRocket();
               }, 190);
             }
             lastAutoLaunch = ts;
@@ -2323,20 +2504,26 @@
       requestAnimationFrame(animateCanvas);
 
       // =========================================================
-      // 4. WISH INTERACTION FLOW (OPEN WISH, YES, NO/HEARTBREAK)
+      // 4. WISH INTERACTION FLOW (OPEN WISH, YES, NO)
       // =========================================================
+      // Preserve the initial wish card copy from HTML
+      const initialWishKicker = els.wishKicker.textContent;
+      const initialWishTitle = els.wishTitle.textContent;
+      const initialWishMessage = els.wishMessage.textContent.trim();
+
       function resetWishUI() {
         wishOpen = false;
         noDodgingActive = false;
         fireworksIntensity = 'normal';
-        document.body.classList.remove('wish-open', 'love-mode', 'heartbreak-mode');
+        document.body.classList.remove('wish-fading', 'wish-open', 'party-mode', 'heartbreak-mode');
         els.openWishBtn.classList.remove('visible');
         els.whatsappBtn.classList.remove('visible');
+        els.replayBtn.classList.remove('visible');
 
         // Reset wish card text & buttons
-        els.wishKicker.textContent = "Abdul's 2027 Wish ✨💚";
-        els.wishTitle.textContent = 'Abdul is wishing for you to be his girlfriend 💖';
-        els.wishMessage.textContent = 'Khadi, stepping into 2027 with you would mean the world to me. Will you be my girlfriend? 🌹✨';
+        els.wishKicker.textContent = initialWishKicker;
+        els.wishTitle.textContent = initialWishTitle;
+        els.wishMessage.textContent = initialWishMessage;
         els.wishActions.style.display = 'flex';
         els.yesBtn.style.display = 'inline-flex';
         els.noBtn.style.display = 'inline-flex';
@@ -2348,25 +2535,29 @@
         }
       }
 
-      function openAbdulWish() {
+      function openAbdulFatawuWish() {
         sound.ensureContext();
         const sid = ++wishSessionId;
         wishOpen = true;
-        noDodgingActive = true;
-        document.body.classList.add('wish-open');
-        document.body.classList.remove('love-mode', 'heartbreak-mode');
+        fireworksIntensity = 'wish-paused';
         els.openWishBtn.classList.remove('visible');
+        document.body.classList.remove('party-mode', 'heartbreak-mode');
 
-        // Fire more and more fireworks for 5 seconds, then slow down!
-        fireworksIntensity = 'wish-surge';
-        spawnConfettiBurst(110);
+        // Fade out and clear all fireworks/animations first so the card is crisp and easy to read
+        document.body.classList.add('wish-fading');
+        rockets.length = 0;
+        mouseSeekers.length = 0;
 
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
-          if (fireworksIntensity === 'wish-surge') {
-            fireworksIntensity = 'wish-slow';
-          }
-        }, 5000);
+          sparks.length = 0;
+          textSparks.length = 0;
+          flashes.length = 0;
+          confetti.length = 0;
+          document.body.classList.remove('wish-fading');
+          document.body.classList.add('wish-open');
+          noDodgingActive = true;
+        }, 460);
       }
 
       function handleYesClick() {
@@ -2376,21 +2567,22 @@
         fireworksIntensity = 'yes-super';
 
         // Close the wish card so the entire sky displays the animated fireworks!
-        document.body.classList.remove('heartbreak-mode', 'wish-open');
-        document.body.classList.add('love-mode');
+        document.body.classList.remove('heartbreak-mode', 'wish-fading', 'wish-open');
+        document.body.classList.add('party-mode');
 
         els.noBtn.style.display = 'none';
         els.noBtn.classList.remove('dodging');
         els.wishActions.style.display = 'none';
 
-        // Massive confetti & immediate romantic salvo
+        // Massive confetti & immediate fun party salvo (smileys, stars, spirals, rings)
         spawnConfettiBurst(180);
-        for (let i = 0; i < 6; i++) {
+        const partySalvo = ['smiley', 'star', 'spiral', 'ring', 'smiley', 'star'];
+        partySalvo.forEach((shell, i) => {
           setTimeout(() => {
             if (sid !== wishSessionId || mode !== 'celebrating') return;
-            launchRocket(null, null, i % 2 === 0 ? 'heart' : 'ring');
+            launchRocket(null, null, shell);
           }, i * 140);
-        }
+        });
 
         // Launch "THANK YOU" sky firework
         setTimeout(() => {
@@ -2398,25 +2590,31 @@
           launchRocket(width * 0.5, height * 0.36, 'text', 'THANK YOU');
         }, 650);
 
-        // Followed cleanly by "I LOVE YOU KHADI" + smaller subtitle once "THANK YOU" clears
+        // Followed cleanly by "CHEERS TO FRIENDSHIP!" + smaller subtitle once "THANK YOU" clears
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
-          launchRocket(width * 0.5, height * 0.38, 'text', 'I LOVE YOU KHADI');
+          launchRocket(width * 0.5, height * 0.38, 'text', 'CHEERS TO FRIENDSHIP!');
         }, 3900);
 
-        // Reveal the noticeable WhatsApp chat button right after "I LOVE YOU KHADI" displays!
+        // Reveal the noticeable WhatsApp chat button right after "CHEERS TO FRIENDSHIP!" displays!
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
           els.whatsappBtn.classList.add('visible');
         }, 6800);
 
-        // Periodic romantic text encores during the 1-minute super fireworks show
+        // Reveal the Replay button right after the WhatsApp button appears
+        setTimeout(() => {
+          if (sid !== wishSessionId || mode !== 'celebrating') return;
+          els.replayBtn.classList.add('visible');
+        }, 8000);
+
+        // Periodic friendship text encores during the 1-minute super fireworks show
         const encoreSchedule = [
           { ms: 15000, text: 'THANK YOU' },
-          { ms: 18500, text: 'I LOVE YOU KHADI' },
-          { ms: 33000, text: 'I LOVE YOU KHADI' },
+          { ms: 18500, text: 'CHEERS TO FRIENDSHIP!' },
+          { ms: 33000, text: 'CHEERS TO FRIENDSHIP!' },
           { ms: 46000, text: 'THANK YOU' },
-          { ms: 49500, text: 'I LOVE YOU KHADI' }
+          { ms: 49500, text: 'CHEERS TO FRIENDSHIP!' }
         ];
         encoreSchedule.forEach((item) => {
           setTimeout(() => {
@@ -2425,7 +2623,7 @@
           }, item.ms);
         });
 
-        // After 1 full minute (60s) of super fireworks, ease into a calm romantic pace
+        // After 1 full minute (60s) of super fireworks, ease into a calm festive pace
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
           fireworksIntensity = 'wish-slow';
@@ -2438,7 +2636,7 @@
         noDodgingActive = false;
         fireworksIntensity = 'heartbreak-stop';
 
-        document.body.classList.remove('love-mode');
+        document.body.classList.remove('party-mode');
         document.body.classList.add('heartbreak-mode');
 
         // Hide No button, leave ONLY Yes button alone!
@@ -2447,25 +2645,25 @@
         els.wishActions.style.display = 'flex';
         els.yesBtn.style.display = 'inline-flex';
 
-        els.wishKicker.textContent = 'Oh no... 💔';
-        els.wishTitle.textContent = 'This is going to be wild... 😅💔';
-        els.wishMessage.textContent = 'The sky just stopped for a second... Are you sure you don\'t want to click Yes? 💚💖';
+        els.wishKicker.textContent = 'Whoa, wait a second... 😅';
+        els.wishTitle.textContent = 'Even the fireworks paused! 😂✨';
+        els.wishMessage.textContent = "The sky just stopped for a second... Come on, you can't say no to an awesome 2027! Click Yes? 🤝💚";
 
-        // Clear any pending rockets so the heartbreak sequence takes center stage
+        // Clear any pending rockets so the playful pause sequence takes center stage
         rockets.length = 0;
         mouseSeekers.length = 0;
 
-        // 1. Launch VERY BIG Heartbreak firework!
-        launchRocket(width * 0.5, height * 0.28, 'heartbreak');
+        // 1. Launch playful pouty face firework!
+        launchRocket(width * 0.5, height * 0.28, 'oops');
 
-        // 2. Followed by "SORRY" firework, then everything stays completely stopped!
+        // 2. Followed by "AWW..." firework, then everything stays completely stopped!
         setTimeout(() => {
           if (sid !== wishSessionId || mode !== 'celebrating') return;
-          launchRocket(width * 0.5, height * 0.26, 'text', 'SORRY');
+          launchRocket(width * 0.5, height * 0.26, 'text', 'AWW...');
         }, 2900);
       }
 
-      els.openWishBtn.addEventListener('click', openAbdulWish);
+      els.openWishBtn.addEventListener('click', openAbdulFatawuWish);
       els.yesBtn.addEventListener('click', handleYesClick);
       els.noBtn.addEventListener('click', handleNoClick);
 
@@ -2481,11 +2679,18 @@
 
         celebrationEndMs = previewMode ? 0 : Date.now() + REAL_CELEBRATION_SECONDS * 1000;
 
+        // Clear any leftover particles from a previous run
+        rockets.length = 0;
+        sparks.length = 0;
+        textSparks.length = 0;
+        flashes.length = 0;
+        confetti.length = 0;
+        mouseSeekers.length = 0;
+
         document.body.classList.add('celebrating');
         els.previewBanner.classList.remove('visible');
         els.countdownGrid.classList.remove('final-seconds');
 
-        els.testBtn.style.display = 'none';
         els.returnBtn.style.display = 'inline-flex';
 
         // Grand opening salvo + First "HAPPY NEW YEAR KHADI!" firework with smaller subtitle
@@ -2525,8 +2730,6 @@
         els.previewBanner.classList.remove('visible');
         els.countdownGrid.classList.remove('final-seconds');
 
-        els.testBtn.style.display = 'inline-flex';
-        els.testBtnLabel.textContent = 'Test Midnight';
         els.returnBtn.style.display = 'none';
         rockets.length = 0;
         mouseSeekers.length = 0;
@@ -2537,15 +2740,35 @@
       function startPreviewMidnight() {
         sound.ensureContext();
         wishSessionId++;
+        resetWishUI();
+        document.body.classList.remove('celebrating');
+        rockets.length = 0;
+        sparks.length = 0;
+        textSparks.length = 0;
+        flashes.length = 0;
+        confetti.length = 0;
+        mouseSeekers.length = 0;
         mode = 'preview-countdown';
         previewTargetMs = Date.now() + PREVIEW_COUNTDOWN_SECONDS * 1000;
         els.previewBanner.classList.add('visible');
-        els.testBtn.style.display = 'none';
         els.returnBtn.style.display = 'inline-flex';
         lastSecondRendered = -1;
       }
 
-      els.testBtn.addEventListener('click', startPreviewMidnight);
+      // Cheat code: press R to test midnight
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'r' || e.key === 'R') {
+          startPreviewMidnight();
+        }
+      });
+
+      els.replayBtn.addEventListener('click', () => {
+        sound.ensureContext();
+        startCelebration(celebratedYear, isPreviewCelebration);
+      });
       els.returnBtn.addEventListener('click', returnToLiveCountdown);
 
       // =========================================================
