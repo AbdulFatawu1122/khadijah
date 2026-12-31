@@ -3071,7 +3071,7 @@
         lastSecondRendered = -1;
       }
 
-      // Cheat code: press R to test midnight
+      // Cheat code (Desktop): press R to test midnight
       window.addEventListener('keydown', (e) => {
         if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = document.activeElement && document.activeElement.tagName;
@@ -3080,6 +3080,26 @@
           startPreviewMidnight();
         }
       });
+
+      // Cheat code (Mobile): tap the top star emblem 5 times quickly
+      const smockBadge = document.querySelector('.smock-badge');
+      let badgeTapCount = 0;
+      let badgeTapTimer = null;
+      if (smockBadge) {
+        smockBadge.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          badgeTapCount++;
+          clearTimeout(badgeTapTimer);
+          if (badgeTapCount >= 5) {
+            badgeTapCount = 0;
+            startPreviewMidnight();
+            return;
+          }
+          badgeTapTimer = setTimeout(() => {
+            badgeTapCount = 0;
+          }, 2500);
+        });
+      }
 
       els.replayBtn.addEventListener('click', () => {
         sound.ensureContext();
