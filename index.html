@@ -1047,7 +1047,7 @@
   <div class="final-cta-stack">
     <a id="whatsapp-btn" class="whatsapp-float-btn" href="https://wa.me/233531874965" target="_blank" rel="noopener noreferrer">
       <span>💬</span>
-      <span>Send my answers to Abdul Fatawu 💚</span>
+      <span>Send my answers to Abdul Fatawu to continue the new year chat 💚</span>
     </a>
     <button id="replay-btn" class="replay-float-btn" type="button">
       <span>&#8635;</span>
@@ -1121,6 +1121,7 @@
       let liveTarget = getNextNewYearTarget();
       let mode = 'live'; // 'live' | 'preview-countdown' | 'post-midnight-countdown' | 'celebrating'
       let isPreviewCelebration = false;
+      let isCheatPreview = false;
       let previewTargetMs = 0;
       let celebrationEndMs = 0;
       let celebratedYear = 2027;
@@ -3043,7 +3044,7 @@
         els.previewBanner.classList.remove('visible');
         els.countdownGrid.classList.remove('final-seconds');
 
-        els.returnBtn.style.display = 'inline-flex';
+        els.returnBtn.style.display = isCheatPreview ? 'inline-flex' : 'none';
 
         // Grand opening salvo + First "HAPPY NEW YEAR KHADI!" firework with smaller subtitle
         spawnConfettiBurst(150);
@@ -3073,6 +3074,7 @@
         wishSessionId++;
         mode = 'live';
         isPreviewCelebration = false;
+        isCheatPreview = false;
         resetWishUI();
 
         liveTarget = getNextNewYearTarget();
@@ -3091,6 +3093,7 @@
 
       function startPostMidnightWelcome() {
         wishSessionId++;
+        isCheatPreview = false;
         resetWishUI();
         document.body.classList.remove('celebrating');
         mode = 'post-midnight-countdown';
@@ -3105,6 +3108,7 @@
       function startPreviewMidnight() {
         sound.ensureContext();
         wishSessionId++;
+        isCheatPreview = true;
         resetWishUI();
         document.body.classList.remove('celebrating');
         rockets.length = 0;
@@ -3117,7 +3121,7 @@
         previewTargetMs = Date.now() + PREVIEW_COUNTDOWN_SECONDS * 1000;
         els.previewBannerText.textContent = 'Preview Mode: Final 5 seconds';
         els.previewBanner.classList.add('visible');
-        els.returnBtn.style.display = 'inline-flex';
+        els.returnBtn.style.display = isCheatPreview ? 'inline-flex' : 'none';
         lastSecondRendered = -1;
       }
 
